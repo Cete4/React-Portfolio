@@ -16,10 +16,10 @@ export const STATS = [
 
 export const EXPERIENCE = [
   {
-    role: "Senior Software Engineer",
+    role: "Software Engineer",
     org: "Optum",
     when: "Dec 2021 — now",
-    ladder: ["Associate Software Engineer", "Software Engineer", "Senior Software Engineer"],
+    ladder: ["Associate Software Engineer", "Software Engineer"],
     points: [
       "Build and ship a React Native app for iOS and Android used by 300,000+ patients every month.",
       "Created an internal skills-sharing platform adopted by 10+ teams with 100+ skills, so teams reuse instead of rebuild and save about an hour per developer per day.",

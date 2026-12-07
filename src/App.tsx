@@ -111,7 +111,7 @@ function Hero() {
     <section className="hero" id="top" onPointerMove={move} onPointerLeave={leave}>
       <div className="hero-copy">
         <p className="eyebrow">
-          <i className="pulse" /> Senior Software Engineer · Minnesota · open to remote roles
+          <i className="pulse" /> Software Engineer · Minnesota · open to remote roles
         </p>
         <h1>
           Micah
