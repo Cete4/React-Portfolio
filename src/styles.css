@@ -234,6 +234,21 @@ h1 { font-family: var(--display); font-size: clamp(64px, 9.5vw, 136px); line-hei
 .notifs div { position: absolute; left: 0; right: 0; top: 0; padding: 12px 14px; border-radius: 14px; font-size: 13.5px; display: flex; align-items: center; gap: 10px; background: rgba(30, 30, 46, 0.9); border: 1px solid var(--line-2); box-shadow: 0 14px 30px -14px #000; opacity: 0; animation: notif 4.8s var(--ease) infinite; }
 .notifs i { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg, var(--pink), var(--violet)); flex: none; }
 @keyframes notif { 0% { opacity: 0; transform: translateY(-20px) scale(0.95); } 10%, 30% { opacity: 1; transform: translateY(0); } 33%, 63% { opacity: 0.7; transform: translateY(48px) scale(0.96); } 66%, 100% { opacity: 0; transform: translateY(96px) scale(0.92); } }
+.score-vis { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 44px; font-variant-numeric: tabular-nums; }
+.score-vis .chips { background: #2b6cff; color: #fff; padding: 4px 18px; border-radius: 12px; }
+.score-vis .mult { background: #ff4d5e; color: #fff; padding: 4px 18px; border-radius: 12px; animation: float 3s ease-in-out infinite; }
+.score-vis .times { color: var(--cyan); font-size: 30px; }
+.score-vis .eq { color: #ffd166; font-size: 30px; }
+.cards-vis { display: flex; gap: 10px; }
+.cards-vis span { width: 62px; height: 88px; border-radius: 9px; background: #f6f4ee; color: #16161d; font-weight: 800; font-size: 22px; padding: 6px 8px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5); animation: float 4s ease-in-out infinite; }
+.cards-vis span b { font-size: 30px; align-self: flex-end; line-height: 1; }
+.cards-vis .red { color: #d12a3a; }
+.mini-phone { width: 86px; height: 150px; border-radius: 18px; border: 2px solid rgba(255, 255, 255, 0.35); padding: 16px 10px; display: flex; flex-direction: column; gap: 9px; background: rgba(255, 255, 255, 0.04); }
+.mini-phone i { height: 26px; border-radius: 8px; background: linear-gradient(90deg, rgba(124, 108, 255, 0.7), rgba(33, 212, 253, 0.5)); animation: light 3.2s ease-in-out infinite; }
+.mini-phone i:nth-child(2) { animation-delay: 0.5s; }
+.mini-phone i:nth-child(3) { animation-delay: 1s; }
+.pass-vis { display: flex; gap: 6px; font-size: 26px; }
+.pass-vis span { width: 30px; height: 44px; border-radius: 8px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.07); color: #3ee6a8; animation: light 3.2s ease-in-out infinite; }
 .films { display: flex; gap: 14px; font-size: 40px; }
 .films span { animation: float 4s ease-in-out infinite; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6)); }
 .more { align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 30px; color: var(--text-2); background: linear-gradient(160deg, rgba(139, 123, 255, 0.12), rgba(33, 212, 253, 0.05)); }

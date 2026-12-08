@@ -422,6 +422,44 @@ function Visual({ k }: { k: string }) {
         ))}
       </div>
     );
+  if (k === "paydirt")
+    return (
+      <div className="score-vis">
+        <span className="chips">120</span>
+        <span className="times">×</span>
+        <span className="mult">8</span>
+        <span className="eq">= 960</span>
+      </div>
+    );
+  if (k === "cards")
+    return (
+      <div className="cards-vis">
+        {[["A", "♠"], ["K", "♥"], ["Q", "♣"], ["J", "♦"]].map(([r, s], i) => (
+          <span key={r} className={s === "♥" || s === "♦" ? "red" : ""} style={{ animationDelay: `${i * 0.35}s`, transform: `rotate(${(i - 1.5) * 7}deg)` }}>
+            {r}
+            <b>{s}</b>
+          </span>
+        ))}
+      </div>
+    );
+  if (k === "meetmica")
+    return (
+      <div className="mini-phone">
+        <i />
+        <i />
+        <i />
+      </div>
+    );
+  if (k === "darkpass")
+    return (
+      <div className="pass-vis mono">
+        {"x7#Qm-2v".split("").map((c, i) => (
+          <span key={i} style={{ animationDelay: `${i * 0.12}s` }}>
+            {c}
+          </span>
+        ))}
+      </div>
+    );
   if (k === "hey")
     return (
       <div className="notifs">
