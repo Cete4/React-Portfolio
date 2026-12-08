@@ -40,7 +40,7 @@ export function App() {
         <Contact />
       </main>
       <footer className="foot">
-        <span>© {new Date().getFullYear()} Micah BigEagle</span>
+        <span>© {new Date().getFullYear()} Mica BigEagle</span>
         <span className="mono">Built with React + TypeScript · hosted on AWS</span>
       </footer>
     </>
@@ -114,7 +114,7 @@ function Hero() {
           <i className="pulse" /> Software Engineer · Minnesota · open to remote roles
         </p>
         <h1>
-          Micah
+          Mica
           <br />
           <span className="grad">BigEagle</span>
         </h1>

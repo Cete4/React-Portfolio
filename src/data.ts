@@ -2,7 +2,7 @@ export const LINKS = {
   github: "https://github.com/Cete4",
   linkedin: "https://www.linkedin.com/in/micah-bigeagle-ba5b3b1ba/",
   email: "mbigeagle123@gmail.com",
-  resume: "/Micah-BigEagle-Resume.pdf",
+  resume: "/Mica-BigEagle-Resume.pdf",
 };
 
 export const STATS = [
