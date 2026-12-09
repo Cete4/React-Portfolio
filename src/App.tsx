@@ -442,6 +442,16 @@ function Visual({ k }: { k: string }) {
         ))}
       </div>
     );
+  if (k === "minedefense")
+    return (
+      <div className="mine-vis">
+        {["c", "c", "1", "", "1", "c", "c", "2", "T", "1", "2", "c", "c", "F", "2", "", "1", "c"].map((v, i) => (
+          <i key={i} className={v === "c" ? "cov" : v === "T" ? "tw" : v === "F" ? "flag" : v ? `n${v}` : ""}>
+            {v === "T" ? "▲" : v === "F" ? "⚑" : v === "c" ? "" : v}
+          </i>
+        ))}
+      </div>
+    );
   if (k === "meetmica")
     return (
       <div className="mini-phone">
