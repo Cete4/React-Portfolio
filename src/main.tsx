@@ -6,11 +6,16 @@ import "@fontsource-variable/jetbrains-mono";
 import "./styles.css";
 import { App } from "./App";
 import privacyPolicy from "./meetmica-privacy.html?raw";
+import splitViewPrivacy from "./split-view-tools-privacy.html?raw";
 
-// /meetmica-privacy: the MeetMica App Store privacy policy, a standalone page (Amplify rewrites .html files to the SPA, so it is served from here).
-if (/^\/meetmica-privacy\/?$/.test(location.pathname)) {
+// Standalone policy pages (Amplify rewrites .html files to the SPA, so they are served from here):
+// /meetmica-privacy: the MeetMica App Store privacy policy.
+// /split-view-tools-privacy: the Split View Tools Chrome Web Store privacy policy.
+const standalone: Record<string, string> = { "/meetmica-privacy": privacyPolicy, "/split-view-tools-privacy": splitViewPrivacy };
+const page = standalone[location.pathname.replace(/\/$/, "")];
+if (page) {
   document.open();
-  document.write(privacyPolicy);
+  document.write(page);
   document.close();
 } else {
   createRoot(document.getElementById("root")!).render(
