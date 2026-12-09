@@ -92,6 +92,14 @@ export const PROJECTS = [
     href: "https://eaglecardgames.com/minedefense/",
   },
   {
+    key: "splitview",
+    name: "Split View Tools",
+    kicker: "Chrome extension · Chrome Web Store · 2026",
+    blurb: "Click a link and it opens beside the page you are on, in Chrome's split view: right, left, or stacked top and bottom, which Chrome does not offer on its own. Published on the Chrome Web Store. It collects nothing and has no server.",
+    tags: ["Chrome extension", "Manifest V3", "JavaScript", "Privacy by design"],
+    href: "https://chromewebstore.google.com/detail/split-view-tools-open-lin/igdpmphfjpnmhgndeeeocbbnegdmbged",
+  },
+  {
     key: "meetmica",
     name: "MeetMica",
     kicker: "Mobile app · iOS, Android, web",

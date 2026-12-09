@@ -254,6 +254,13 @@ h1 { font-family: var(--display); font-size: clamp(64px, 9.5vw, 136px); line-hei
 .mini-phone i { height: 26px; border-radius: 8px; background: linear-gradient(90deg, rgba(124, 108, 255, 0.7), rgba(33, 212, 253, 0.5)); animation: light 3.2s ease-in-out infinite; }
 .mini-phone i:nth-child(2) { animation-delay: 0.5s; }
 .mini-phone i:nth-child(3) { animation-delay: 1s; }
+.split-vis { display: flex; align-items: stretch; gap: 0; width: 210px; height: 120px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.18); }
+.split-vis i { flex: 1; background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0 14px, rgba(255, 255, 255, 0.05) 14px); animation: split-pane 5s ease-in-out infinite; }
+.split-vis i:last-child { background: linear-gradient(180deg, rgba(33, 212, 253, 0.45) 0 14px, rgba(33, 212, 253, 0.1) 14px); animation-name: split-pane-b; }
+.split-vis b { width: 4px; background: linear-gradient(180deg, var(--violet), var(--cyan)); }
+@keyframes split-pane { 0%, 100% { flex-grow: 1; } 50% { flex-grow: 1.6; } }
+@keyframes split-pane-b { 0%, 100% { flex-grow: 1; } 50% { flex-grow: 0.7; } }
+@media (prefers-reduced-motion: reduce) { .split-vis i { animation: none; } }
 .pass-vis { display: flex; gap: 6px; font-size: 26px; }
 .pass-vis span { width: 30px; height: 44px; border-radius: 8px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.07); color: #3ee6a8; animation: light 3.2s ease-in-out infinite; }
 .films { display: flex; gap: 14px; font-size: 40px; }

@@ -452,6 +452,14 @@ function Visual({ k }: { k: string }) {
         ))}
       </div>
     );
+  if (k === "splitview")
+    return (
+      <div className="split-vis">
+        <i />
+        <b />
+        <i />
+      </div>
+    );
   if (k === "meetmica")
     return (
       <div className="mini-phone">
