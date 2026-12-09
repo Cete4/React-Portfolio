@@ -96,7 +96,7 @@ export const PROJECTS = [
     kicker: "Web tool · 2026",
     blurb: "A fast, private password generator. Passwords, passphrases and PINs are made in the browser with the Web Crypto API and unbiased sampling. Nothing is sent or stored, and there is no build step.",
     tags: ["JavaScript", "Web Crypto", "No dependencies"],
-    href: "https://github.com/Cete4/darkpass",
+    href: "https://main.d37d364fgqe89n.amplifyapp.com",
   },
   {
     key: "hey",
