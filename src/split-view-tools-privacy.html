@@ -20,7 +20,7 @@
 <body>
 <main>
   <h1>Split View Tools privacy policy</h1>
-  <p class="muted">Effective December 8, 2026 · Browser extension by Mica BigEagle</p>
+  <p class="muted">Effective December 10, 2026 · Browser extension by Mica BigEagle</p>
 
   <p>Split View Tools opens a link beside the page you are on instead of in a new tab. It does not collect, store off your device, sell or share any information about you or your browsing.</p>
 
@@ -28,14 +28,14 @@
   <p>The extension makes no network requests of its own. It has no analytics, no advertising, no account and no remote code.</p>
 
   <h2>What it keeps</h2>
-  <p>Your settings (which side links open on, and whether its options are on) are saved with the browser's own extension storage. If you use browser sync, your browser syncs them between your devices. While the browser is open, the extension also remembers which pane or window it opened so the next link can reuse it, and forgets that when you close the browser.</p>
+  <p>Your settings (which side links open on, and whether its options are on) are saved with the browser's own extension storage. If you use browser sync, your browser syncs them between your devices. While the browser is open, the extension also remembers which pane or window it opened so the next link can reuse it, and forgets that when you close the browser. When you resize the panes of a split, the divider position is remembered for that site (the site's name and two percentages), on this device only; it is not synced and never sent anywhere.</p>
 
   <h2>Site access</h2>
-  <p>The extension runs only on sites you switch on, or on every site if you tick "On every site". There it does one thing: when you click a link that would open a new tab, it opens that link beside the page. It does not read page content, forms, passwords or history. You can take site access back at any time in the extension's popup or your browser's settings.</p>
-  <p>Right-clicking a link and choosing "Open link in split view" works without any site access.</p>
+  <p>The extension runs only on sites you give it access to: one site at a time, or every site if you tick "On every site". There it does one thing: when you click a link that would open a new tab, it opens that link beside the page. Inside its own split, it also notes the address of each pane so the address bar of that pane stays correct. It does not read page content, forms, passwords or history, and the addresses never leave the browser. You can take site access back at any time in the extension's popup or your browser's settings.</p>
+  <p>Right-clicking a link and choosing "Open link in split view" or "Open link in a new pane" works without any site access.</p>
 
-  <h2>Top and bottom in one tab</h2>
-  <p>To show two pages stacked in one tab, the pages are shown inside frames. Many sites tell the browser not to show them in a frame. For that one tab, and only while the split is open, the extension removes the two response headers that say so (X-Frame-Options and Content-Security-Policy). They apply again the moment the split is closed. If you would rather not have this, untick "Top and bottom: keep both pages in one tab" in the popup; top and bottom then use two windows.</p>
+  <h2>Several pages in one tab</h2>
+  <p>To show two to four pages in one tab (top and bottom, or three or four panes), the pages are shown inside frames. Many sites tell the browser not to show them in a frame. For that one tab, and only while the split is open, the extension removes the two response headers that say so (X-Frame-Options and Content-Security-Policy). They apply again the moment the split is closed. If you would rather not have this, untick "One-tab view" in the popup; top and bottom then use two windows.</p>
 
   <h2>Support link</h2>
   <p>The popup has an optional "Support this extension" link to the developer's Buy Me a Coffee page. It is an ordinary link: nothing is loaded from that site unless you click it, and what you do there is covered by that site's own privacy policy.</p>
