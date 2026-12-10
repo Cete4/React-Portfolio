@@ -11,7 +11,7 @@ import splitViewPrivacy from "./split-view-tools-privacy.html?raw";
 // Standalone policy pages (Amplify rewrites .html files to the SPA, so they are served from here):
 // /meetmica-privacy: the MeetMica App Store privacy policy.
 // /split-view-tools-privacy: the Split View Tools Chrome Web Store privacy policy.
-const standalone: Record<string, string> = { "/meetmica-privacy": privacyPolicy, "/split-view-tools-privacy": splitViewPrivacy };
+const standalone: Record<string, string> = { "/meetmica-privacy": privacyPolicy, "/split-view-tools-privacy": splitViewPrivacy, "/many-timers-privacy": manyTimersPrivacy };
 const page = standalone[location.pathname.replace(/\/$/, "")];
 if (page) {
   document.open();
