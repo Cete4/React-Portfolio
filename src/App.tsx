@@ -460,6 +460,14 @@ function Visual({ k }: { k: string }) {
         <i />
       </div>
     );
+  if (k === "backtolive")
+    return (
+      <div className="live-vis">
+        <i className="paused" />
+        <i className="head" />
+        <span>LIVE</span>
+      </div>
+    );
   if (k === "meetmica")
     return (
       <div className="mini-phone">

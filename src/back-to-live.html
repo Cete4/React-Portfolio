@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Back to Live · Jump to live after pausing a YouTube stream</title>
+<meta name="description" content="Back to Live is a free Chrome extension: pause a YouTube live stream, press play, and you are back at the live moment instead of where you paused." />
+<style>
+  :root { color-scheme: light dark; --fg: #111; --muted: #555; --bg: #fff; --line: #e5e5e5; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #eee; --muted: #aaa; --bg: #07070c; --line: #26262e; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+  p, li { color: var(--fg); }
+  .muted { color: var(--muted); }
+  a { color: #3b82f6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Back to Live</h1>
+  <p class="muted">Free Chrome extension by Mica BigEagle</p>
+
+  <p><strong>Pause a YouTube live stream, press play, and you are back at the live moment.</strong> Without it, YouTube resumes from where you paused and you end up watching the past, minutes behind everyone in chat.</p>
+  <p><a href="https://chromewebstore.google.com/detail/nhiknjnnjffaifcnmmkjdfjnaaacjhem">Get it on the Chrome Web Store</a></p>
+
+  <h2>How it works</h2>
+  <ul>
+    <li>Watch any live stream on YouTube and pause it for as long as you like.</li>
+    <li>Press play (or the space bar, or k). You are back at live, as if you had clicked the red LIVE button.</li>
+    <li>Rewound on purpose, or moved the timeline while paused? It leaves you where you are. It only jumps if you were watching live when you paused.</li>
+    <li>A pause of a second or two, ads and ordinary videos are left alone.</li>
+    <li>Nothing to set up: no button, no settings. To switch it off, turn it off at chrome://extensions.</li>
+  </ul>
+
+  <h2 id="support">Support</h2>
+  <p>Something not working? Email <a href="mailto:micabigeagle@gmail.com?subject=Back%20to%20Live">micabigeagle@gmail.com</a> with the link to the stream and what happened.</p>
+  <p>Before you write, two things to try:</p>
+  <ul>
+    <li>Reload the YouTube tab. A tab that was already open when you installed the extension needs one reload.</li>
+    <li>Check it is switched on at chrome://extensions.</li>
+  </ul>
+  <p>It works on YouTube in Chrome on a computer. YouTube's mobile site is supported as far as possible; the YouTube phone apps are not, because Chrome extensions cannot run there.</p>
+  <p>Like it? <a href="https://buymeacoffee.com/mbigeagle">Buy me a coffee</a>. It is optional; the extension is free and stays free.</p>
+
+  <h2>Privacy</h2>
+  <p>No account, no analytics, no ads, no data collected. <a href="/back-to-live-privacy">Privacy policy</a></p>
+
+  <p class="muted" style="margin-top:40px">Back to Live is an independent extension and is not made by or affiliated with YouTube or Google.</p>
+</main>
+</body>
+</html>

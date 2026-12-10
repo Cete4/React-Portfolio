@@ -100,6 +100,14 @@ export const PROJECTS = [
     href: "https://chromewebstore.google.com/detail/split-view-tools-open-lin/igdpmphfjpnmhgndeeeocbbnegdmbged",
   },
   {
+    key: "backtolive",
+    name: "Back to Live",
+    kicker: "Chrome extension · Chrome Web Store · 2026",
+    blurb: "Pause a YouTube live stream, press play, and you are back at the live moment instead of watching the past. It works through the player's own LIVE button, leaves deliberate rewinds alone, and collects nothing.",
+    tags: ["Chrome extension", "Manifest V3", "JavaScript", "Privacy by design"],
+    href: "/back-to-live",
+  },
+  {
     key: "meetmica",
     name: "MeetMica",
     kicker: "Mobile app · iOS, Android, web",
