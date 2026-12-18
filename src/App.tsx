@@ -486,6 +486,13 @@ function Visual({ k }: { k: string }) {
         ))}
       </div>
     );
+  if (k === "bedbug")
+    return (
+      <div className="bug-vis">
+        <i />
+        <span>Not a bed bug</span>
+      </div>
+    );
   if (k === "hey")
     return (
       <div className="notifs">

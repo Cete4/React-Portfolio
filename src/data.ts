@@ -123,6 +123,14 @@ export const PROJECTS = [
     href: "https://github.com/Cete4/darkpass",
   },
   {
+    key: "bedbug",
+    name: "Is this a bed bug?",
+    kicker: "Web tool · AI vision · 2026",
+    blurb: "Photograph the bug you found and get a plain answer in seconds: bed bug, look-alike, or can't tell, with what to do next. The photo is made smaller in the browser and judged by Claude through an AWS Lambda function with a hard spending stop. The page keeps no photo, says how sure it is, and never judges skin.",
+    tags: ["Claude API", "AWS Lambda", "DynamoDB", "Firebase Hosting", "JavaScript"],
+    href: "https://is-this-a-bed-bug.web.app/",
+  },
+  {
     key: "hey",
     name: "HeyYouItsMe",
     kicker: "Mobile app + server",
