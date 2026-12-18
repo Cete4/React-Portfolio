@@ -11,6 +11,8 @@ import manyTimersPrivacy from "./many-timers-privacy.html?raw";
 import manyTimersTerms from "./many-timers-terms.html?raw";
 import backToLive from "./back-to-live.html?raw";
 import backToLivePrivacy from "./back-to-live-privacy.html?raw";
+import lifeNexus from "./lifenexus.html?raw";
+import lifeNexusPrivacy from "./lifenexus-privacy.html?raw";
 
 // Standalone policy pages (Amplify rewrites .html files to the SPA, so they are served from here):
 // /meetmica-privacy: the MeetMica App Store privacy policy.
@@ -18,7 +20,9 @@ import backToLivePrivacy from "./back-to-live-privacy.html?raw";
 // /many-timers-privacy: the Many Timers (Wear OS) Google Play privacy policy.
 // /many-timers-terms: the Many Timers terms of use.
 // /back-to-live: the Back to Live Chrome extension's homepage and support page (#support); /back-to-live-privacy: its privacy policy.
-const standalone: Record<string, string> = { "/meetmica-privacy": privacyPolicy, "/split-view-tools-privacy": splitViewPrivacy, "/many-timers-privacy": manyTimersPrivacy, "/many-timers-terms": manyTimersTerms, "/back-to-live": backToLive, "/back-to-live-privacy": backToLivePrivacy };
+// /lifenexus: the home page of LifeNexus, the owner's private dashboard; /lifenexus-privacy: its privacy policy. Google asks for both
+// before a sign-in screen may leave Testing. Neither is listed by search engines.
+const standalone: Record<string, string> = { "/meetmica-privacy": privacyPolicy, "/split-view-tools-privacy": splitViewPrivacy, "/many-timers-privacy": manyTimersPrivacy, "/many-timers-terms": manyTimersTerms, "/back-to-live": backToLive, "/back-to-live-privacy": backToLivePrivacy, "/lifenexus": lifeNexus, "/lifenexus-privacy": lifeNexusPrivacy };
 const page = standalone[location.pathname.replace(/\/$/, "")];
 if (page) {
   document.open();
