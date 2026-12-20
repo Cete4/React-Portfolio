@@ -493,6 +493,13 @@ function Visual({ k }: { k: string }) {
         <span>Not a bed bug</span>
       </div>
     );
+  if (k === "onesmoke")
+    return (
+      <div className="smoke-vis">
+        <i className="reticle" />
+        <span className="mono">123 smokes · 7 maps</span>
+      </div>
+    );
   if (k === "hey")
     return (
       <div className="notifs">

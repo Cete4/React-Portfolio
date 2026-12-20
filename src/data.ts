@@ -131,6 +131,14 @@ export const PROJECTS = [
     href: "https://is-this-a-bed-bug.web.app/",
   },
   {
+    key: "onesmoke",
+    name: "One Smoke",
+    kicker: "Web tool · CS2 · 2026",
+    blurb: "Zero-GPU Counter-Strike 2 smoke lineups — one reliable throw per spot across 7 active maps, with 4× aim loupes, offline caching, and zero tracking so it stays open beside the game without stealing frames.",
+    tags: ["HTML / CSS / JS", "Firebase Hosting", "Zero GPU", "Offline PWA", "No tracking"],
+    href: "https://one-smoke-cs2.web.app/",
+  },
+  {
     key: "hey",
     name: "HeyYouItsMe",
     kicker: "Mobile app + server",

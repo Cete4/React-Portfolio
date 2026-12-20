@@ -277,6 +277,12 @@ h1 { font-family: var(--display); font-size: clamp(64px, 9.5vw, 136px); line-hei
 .bug-vis span { position: absolute; right: 0; top: 40px; padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(62, 230, 168, 0.5); background: rgba(62, 230, 168, 0.14); color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; animation: bug-answer 5s ease-in-out infinite; }
 @keyframes bug-answer { 0%, 22% { opacity: 0; transform: translateY(6px); } 36%, 100% { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .bug-vis span { animation: none; } }
+.smoke-vis { position: relative; width: 240px; height: 110px; display: flex; align-items: center; gap: 14px; }
+.smoke-vis .reticle { position: relative; flex: none; width: 84px; height: 84px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.24); background: radial-gradient(circle, rgba(245, 158, 11, 0.16), rgba(255, 255, 255, 0.04) 68%); }
+.smoke-vis .reticle::before, .smoke-vis .reticle::after { content: ""; position: absolute; left: 50%; top: 50%; background: #f59e0b; transform: translate(-50%, -50%); }
+.smoke-vis .reticle::before { width: 42px; height: 2px; }
+.smoke-vis .reticle::after { width: 2px; height: 42px; }
+.smoke-vis span { padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.14); color: #fff; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
 .films { display: flex; gap: 14px; font-size: 40px; }
 .films span { animation: float 4s ease-in-out infinite; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6)); }
 .more { align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 30px; color: var(--text-2); background: linear-gradient(160deg, rgba(139, 123, 255, 0.12), rgba(33, 212, 253, 0.05)); }
