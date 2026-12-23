@@ -1,0 +1,34 @@
+# Mica BigEagle & BigEagle LLC
+
+> Software Engineer shipping React Native apps to 300,000+ monthly users at 99.98% crash-free, and founder of BigEagle LLC. Built by BigEagle LLC.
+
+## Profile & Entity
+- Engineer: Mica BigEagle (Software Engineer, Optum; Minnesota, open to remote roles)
+- Studio / Publisher: BigEagle LLC (https://www.micah-bigeagle.com)
+- GitHub: https://github.com/Cete4
+- LinkedIn: https://www.linkedin.com/in/micah-bigeagle-ba5b3b1ba/
+- Resume: https://www.micah-bigeagle.com/Mica-BigEagle-Resume.pdf
+
+## Production Track Record
+- Mobile scale: 300,000+ monthly active users across iOS and Android (React Native, TypeScript)
+- Reliability: 99.98% crash-free sessions with zero major outages
+- Testing: 100% test coverage supported by AI-assisted test generation
+- Developer platform: Internal AI skills-sharing platform adopted by 10+ teams with 100+ reusable skills (~1 hour saved per developer per day)
+- CI speed: Sub-20-minute iOS and Android Bitrise builds
+
+## Flagship Work
+- Nexus: Personal OS built with Next.js 16, TypeScript, Auth.js, d3, and Obsidian/Claude Code workflows
+- Eagle Card Games (https://eaglecardgames.com/): 36 browser card and puzzle games, solver-verified daily deals, roguelike variants (Paydirt, Honeycomb, Webspinner, Scarab, Summit, MineDefense), Expo + React Native Web + Android
+- DarkPass (https://darkpassword.com/): Client-side Web Crypto password, passphrase, and PIN generator with zero server storage
+- Split View Tools: Manifest V3 Chrome extension for split-view link opening
+- Back to Live (https://www.micah-bigeagle.com/back-to-live): Manifest V3 Chrome extension returning paused YouTube live streams to the live edge
+
+## Core Pages
+- [Portfolio Home](https://www.micah-bigeagle.com/): Production experience, metrics, selected flagship projects, toolkit, and contact.
+- [Back to Live](https://www.micah-bigeagle.com/back-to-live): Chrome extension homepage and support documentation.
+
+## Guides
+- [Engineering Notes & Architecture Guides](https://www.micah-bigeagle.com/guides/): 99.98% crash-free React Native architecture, offline bathymetric DEM/3D rendering pipelines, and machine-first static web performance.
+
+## Comparisons
+- [Architecture Tradeoffs Comparison](https://www.micah-bigeagle.com/compare/): Factual engineering matrix comparing static pre-rendered HTML vs SPA shells, Expo/React Native vs native Kotlin IMEs, and deterministic schemas vs unindexed apps.

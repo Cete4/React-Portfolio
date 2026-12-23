@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0",
+  "name": "Mica BigEagle & BigEagle LLC",
+  "url": "https://www.micah-bigeagle.com/",
+  "publisher": {
+    "name": "BigEagle LLC",
+    "url": "https://www.micah-bigeagle.com"
+  },
+  "category": "Software engineering portfolio and independent software studio",
+  "summary": "Portfolio of Software Engineer Mica BigEagle (300,000+ monthly active users, 99.98% crash-free React Native apps, AI developer tooling) and BigEagle LLC flagship products.",
+  "capabilities": [
+    "Production React Native, iOS, and Android architecture (300,000+ MAU, 99.98% crash-free)",
+    "TypeScript, React, Next.js, and static high-performance web systems",
+    "AI developer tooling and internal skills-sharing platforms",
+    "Offline-capable rendering pipelines and bathymetric DEM visualization",
+    "Machine-first static SEO, structured JSON-LD schemas, and AI discovery manifests",
+    "Privacy-by-design browser extensions and client-side Web Crypto utilities"
+  ],
+  "endpoints": {
+    "llmsTxt": "https://www.micah-bigeagle.com/llms.txt",
+    "sitemap": "https://www.micah-bigeagle.com/sitemap.xml",
+    "guides": "https://www.micah-bigeagle.com/guides/",
+    "compare": "https://www.micah-bigeagle.com/compare/"
+  }
+}

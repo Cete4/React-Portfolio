@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Architecture Tradeoffs Comparison | Mica BigEagle &amp; BigEagle LLC</title>
+<meta name="description" content="Factual tradeoffs matrix comparing static pre-rendered HTML vs SPA shells, Expo/React Native vs native Kotlin IMEs, and deterministic schemas vs unindexed apps." />
+<link rel="canonical" href="https://www.micah-bigeagle.com/compare/" />
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Index" />
+<link rel="alternate" type="application/json" href="/ai.json" title="AI Manifest" />
+<meta name="theme-color" content="#07070c" />
+<meta property="og:title" content="Architecture Tradeoffs Comparison | Mica BigEagle" />
+<meta property="og:description" content="Static HTML vs SPA shells, Expo/React Native vs native Kotlin IMEs, and deterministic schemas vs unindexed apps." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://www.micah-bigeagle.com/compare/" />
+<meta property="og:site_name" content="Mica BigEagle" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="/favicon.ico" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"BigEagle LLC","url":"https://www.micah-bigeagle.com"},
+{"@type":"Person","name":"Mica BigEagle","url":"https://www.micah-bigeagle.com/"},
+{"@type":"TechArticle","headline":"Architecture Tradeoffs Comparison","url":"https://www.micah-bigeagle.com/compare/","description":"Comparison of static HTML vs SPA shells, cross-platform Expo/React Native vs native Kotlin IMEs, and deterministic structured schemas vs unindexed applications.","author":{"@type":"Person","name":"Mica BigEagle"},"publisher":{"@type":"Organization","name":"BigEagle LLC","url":"https://www.micah-bigeagle.com"},"mainEntityOfPage":"https://www.micah-bigeagle.com/compare/"}
+]}
+</script>
+<style>
+  :root { color-scheme: dark; --bg:#07070c; --surface:#11111a; --line:#262638; --text:#f3f4f8; --muted:#a1a6b8; --accent:#9b8cff; --accent-ink:#090910; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  header, main, footer { width:min(100% - 32px, 860px); margin-inline:auto; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:22px 0; border-bottom:1px solid var(--line); }
+  a { color:var(--accent); }
+  header a.brand { color:var(--text); text-decoration:none; font-weight:700; }
+  header a.nav-btn { text-decoration:none; padding:8px 14px; border:1px solid var(--line); border-radius:10px; color:var(--text); font-size:0.9rem; }
+  main { padding:36px 0 48px; }
+  h1 { font-size:clamp(1.8rem,4.5vw,2.5rem); line-height:1.15; margin:0 0 12px; letter-spacing:-0.02em; }
+  h2 { font-size:1.25rem; margin:34px 0 10px; border-top:1px solid var(--line); padding-top:24px; }
+  p, li { color:var(--muted); }
+  strong { color:var(--text); }
+  .table-wrap { overflow-x:auto; margin:18px 0; }
+  table { width:100%; border-collapse:collapse; font-size:0.93rem; }
+  th, td { text-align:left; padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--text); font-size:0.8rem; text-transform:uppercase; letter-spacing:0.05em; }
+  td { color:var(--muted); }
+  .cta { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px; margin-top:36px; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+  .cta p { margin:0; color:var(--text); }
+  .cta a { display:inline-block; background:var(--accent); color:var(--accent-ink); font-weight:700; text-decoration:none; padding:10px 18px; border-radius:10px; }
+  footer { padding:24px 0 44px; border-top:1px solid var(--line); color:var(--muted); font-size:0.88rem; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">&larr; Mica BigEagle</a>
+  <a class="nav-btn" href="/guides/">Engineering Guides</a>
+</header>
+
+<main>
+  <h1>Architecture Tradeoffs Comparison</h1>
+  <p>Selecting the right delivery layer depends on latency targets, OS integration depth, and machine discoverability. This table compares the three core architecture choices used across production web and mobile software at BigEagle LLC.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Decision Axis</th>
+          <th>Option A</th>
+          <th>Option B</th>
+          <th>When to Choose Each</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Web Delivery</strong></td>
+          <td>Static pre-rendered HTML</td>
+          <td>Client-only SPA shell</td>
+          <td>Choose static HTML for guides, landing pages, SEO, and zero-JS readability. Choose SPA shells for authenticated dashboards or rich stateful tools (paired with <code>&lt;noscript&gt;</code> summaries and static sibling hubs).</td>
+        </tr>
+        <tr>
+          <td><strong>First Meaningful Paint</strong></td>
+          <td>Immediate from CDN edge HTML</td>
+          <td>Blocked on JS bundle parse and mount</td>
+          <td>Static HTML avoids blank loading frames on low-bandwidth mobile connections and non-executing crawlers.</td>
+        </tr>
+        <tr>
+          <td><strong>Mobile Runtime</strong></td>
+          <td>Expo / React Native (shared TypeScript)</td>
+          <td>Native Kotlin (Android IME / system service)</td>
+          <td>Choose Expo/React Native for product apps and games targeting iOS, Android, and web from one codebase (like Eagle Card Games). Choose native Kotlin when binding directly to OS system services such as InputMethodService (IME), strict background memory ceilings, or zero-bridge keystroke latency.</td>
+        </tr>
+        <tr>
+          <td><strong>App Binary &amp; Startup</strong></td>
+          <td>Includes JS runtime and bridge layers</td>
+          <td>Thin native DEX footprint, instant process bind</td>
+          <td>For keyboards, launchers, and watch complications, native Kotlin eliminates runtime warm-up cost. For multi-screen content apps, React Native amortizes engineering speed across platforms.</td>
+        </tr>
+        <tr>
+          <td><strong>Search &amp; AI Indexing</strong></td>
+          <td>Deterministic schemas (<code>JSON-LD</code>, <code>llms.txt</code>, <code>ai.json</code>, <code>sitemap.xml</code>)</td>
+          <td>Unindexed app markup with no manifests</td>
+          <td>Deterministic schemas let search engines and LLM agents extract exact publisher identity, capabilities, and URLs without hallucinating or missing deep pages. Unindexed apps rely purely on fragile heuristic scraping.</td>
+        </tr>
+        <tr>
+          <td><strong>Maintenance Overhead</strong></td>
+          <td>Low; plain files verified automatically</td>
+          <td>Higher drift risk as pages grow</td>
+          <td>Schema and crawler manifests checked in CI stay aligned with live routes across releases.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How BigEagle LLC applies these tradeoffs</h2>
+  <p>Rather than picking one stack dogmatically, each product matches its runtime to the constraint that actually matters:</p>
+  <ul>
+    <li><strong>Eagle Card Games</strong> shares one Expo/React Native TypeScript core across 36 browser games and Android, while publishing static root HTML guides and comparison tables directly to CDN edge storage.</li>
+    <li><strong>DarkPass</strong> drops frameworks entirely in favor of static HTML, CSS, and vanilla Web Crypto JavaScript so auditors can read every line with zero build artifacts.</li>
+    <li><strong>This portfolio</strong> keeps an interactive React UI for human visitors while exposing static <code>/guides/</code>, <code>/compare/</code>, <code>/llms.txt</code>, <code>/ai.json</code>, and <code>&lt;noscript&gt;</code> content for deterministic crawling.</li>
+  </ul>
+
+  <div class="cta">
+    <p><strong>Want the implementation details?</strong> Read the companion engineering notes or visit the portfolio home.</p>
+    <a href="/guides/">Read Engineering Guides</a>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2026 BigEagle LLC (<a href="https://www.micah-bigeagle.com">www.micah-bigeagle.com</a>) &middot; <a href="/">Home</a> &middot; <a href="/guides/">Guides</a> &middot; <a href="/Mica-BigEagle-Resume.pdf">Resume</a></p>
+</footer>
+</body>
+</html>

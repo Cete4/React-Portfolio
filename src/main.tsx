@@ -33,7 +33,7 @@ if (page) {
 } else {
   // The canonical address is set here, not in index.html: the standalone pages above are served from the same
   // index.html first, and a canonical there would point each of them at the home page.
-  if (location.pathname === "/") {
+  if (location.pathname === "/" && !document.querySelector('link[rel="canonical"]')) {
     const canonical = document.createElement("link");
     canonical.rel = "canonical";
     canonical.href = "https://www.micah-bigeagle.com/";
