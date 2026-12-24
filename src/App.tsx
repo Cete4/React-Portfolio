@@ -390,7 +390,7 @@ function Hero() {
 
         <img
           src="/assets/botanical/hero-desk-botanical.webp"
-          alt="Botanical watercolor of potted maidenhair fern, pothos vine, brass caliper, and oak lab ruler"
+          alt="1885 botanical lithograph of Maidenhair Fern (Adiantum capillus-veneris) by Otto Wilhelm Thomé"
           className="hero-botanical"
           decoding="async"
         />
@@ -516,7 +516,7 @@ function FieldLog() {
         </header>
         <img
           src="/assets/botanical/specimen-fern-plate.webp"
-          alt="Botanical herbarium plate of maidenhair fern and white oak leaf"
+          alt="1885 botanical lithograph of Common Polypody Fern (Polypodium vulgare) by Otto Wilhelm Thomé"
           className="fern-plate-accent"
           aria-hidden="true"
           decoding="async"
@@ -1051,7 +1051,7 @@ function ContactBench({ onCopyEmail }: { onCopyEmail: () => Promise<boolean> }) 
 
         <img
           src="/assets/botanical/specimen-oak-acorn.webp"
-          alt="Botanical watercolor twig of white oak leaves, acorns, and eucalyptus"
+          alt="Archival botanical plate of White Oak leaves and acorns (Quercus alba) by Pierre-Joseph Redouté"
           className="contact-oak-accent"
           decoding="async"
         />
@@ -1130,6 +1130,11 @@ function Footer() {
         <a href="/many-timers-privacy">/many-timers-privacy</a>,{" "}
         <a href="/back-to-live-privacy">/back-to-live-privacy</a>, and{" "}
         <a href="/studio-dark-privacy">/studio-dark-privacy</a>.
+      </p>
+      <p className="footer-colophon mono">
+        Archival plates: public-domain 19th-century botanical illustrations
+        (O. W. Thomé, Flora von Deutschland, 1885; P.-J. Redouté for F. A.
+        Michaux, North American Sylva). Wood grain: CC0 Walnut Veneer (Poly Haven).
       </p>
     </footer>
   );
