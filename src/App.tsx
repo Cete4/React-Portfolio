@@ -1,260 +1,444 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { EXPERIENCE, LINKS, PROJECTS, SKILLS, STATS } from "./data";
-import { Starfield } from "./Starfield";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from "react";
+import {
+  APPARATUS,
+  BENCH_PLATES,
+  EDUCATION,
+  EXPERIENCE,
+  HERO_FOCUS_ITEMS,
+  LINKS,
+  SPECIMEN_CATEGORIES,
+  SPECIMENS,
+  STATS,
+  type Specimen,
+  type SpecimenCategory,
+} from "./data";
+import { SpecimenSchematic } from "./schematics";
 
-const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isReducedMotion = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Adds .in to elements with [data-reveal] as they scroll into view. */
+/** Reveal sections reliably as they enter or pass the viewport (never stuck invisible). */
 function useReveal() {
   useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const revealAllVisible = () => {
+      const vh = window.innerHeight || 900;
+      els.forEach((el) => {
+        if (el.classList.contains("in")) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh + 180) {
+          el.classList.add("in");
+        }
+      });
+    };
+
+    if (isReducedMotion()) {
+      els.forEach((el) => el.classList.add("in"));
+      return;
+    }
+
+    revealAllVisible();
+
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.01, rootMargin: "180px 0px 180px 0px" },
     );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    els.forEach((el) => {
+      if (!el.classList.contains("in")) io.observe(el);
+    });
+
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(() => {
+        raf = 0;
+        revealAllVisible();
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    const safetyTimer = window.setTimeout(() => {
+      els.forEach((el) => el.classList.add("in"));
+    }, 1100);
+
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.clearTimeout(safetyTimer);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
   }, []);
 }
 
-/** Cursor spotlight on cards: sets --mx/--my. */
-const spot = (e: React.PointerEvent<HTMLElement>) => {
-  const r = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
-};
-
 export function App() {
   useReveal();
+  const [activeSpecimen, setActiveSpecimen] = useState<Specimen | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  const showToast = useCallback((message: string) => {
+    setToast(message);
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => setToast(null), 2600);
+  }, []);
+
+  const openSpecimen = useCallback((specimen: Specimen, trigger?: HTMLElement | null) => {
+    lastTriggerRef.current = trigger ?? (document.activeElement as HTMLElement | null);
+    setActiveSpecimen(specimen);
+  }, []);
+
+  const closeSpecimen = useCallback(() => {
+    setActiveSpecimen(null);
+    window.requestAnimationFrame(() => {
+      lastTriggerRef.current?.focus();
+    });
+  }, []);
+
+  const copyEmail = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(LINKS.email);
+      showToast("Email address copied to clipboard.");
+      return true;
+    } catch {
+      window.location.href = `mailto:${LINKS.email}`;
+      return false;
+    }
+  }, [showToast]);
+
+  return (
+    <div className="desk-stage" id="top">
+      <div className="notebook-shell">
+        <CornerBrackets />
+        <div className="notebook-sheet">
+          <RulerBar />
+          <img
+            src="/assets/botanical/specimen-pothos-corner.webp"
+            alt=""
+            className="botanical-pothos"
+            aria-hidden="true"
+            decoding="async"
+          />
+
+          <Nav />
+
+          <main className="sheet-main">
+            <Hero />
+            <TelemetryStrip />
+            <BotanicalDivider label="SECTION 01 · CAREER RECORD" />
+            <FieldLog />
+            <BotanicalDivider label="SECTION 02 · HERBARIUM ARCHIVE" />
+            <SpecimenCabinet onOpenSpecimen={openSpecimen} />
+            <BotanicalDivider label="SECTION 03 · BENCH INSTRUMENTS" />
+            <Apparatus />
+            <BotanicalDivider label="SECTION 04 · CORRESPONDENCE" />
+            <ContactBench onCopyEmail={copyEmail} />
+          </main>
+
+          <Footer />
+        </div>
+      </div>
+
+      {activeSpecimen && (
+        <SpecimenDrawer
+          specimen={activeSpecimen}
+          onClose={closeSpecimen}
+          onSelect={(s) => setActiveSpecimen(s)}
+        />
+      )}
+
+      {toast && (
+        <div className="bench-toast" role="status" aria-live="polite">
+          <span className="toast-dot" aria-hidden="true" />
+          {toast}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function CornerBrackets() {
   return (
     <>
-      <Starfield />
-      <div className="grain" aria-hidden />
-      <Nav />
-      <main>
-        <Hero />
-        <Stats />
-        <Work />
-        <Projects />
-        <Skills />
-        <Contact />
-      </main>
-      <footer className="foot">
-        <span>© {new Date().getFullYear()} Mica BigEagle</span>
-        <span className="mono">Built with React + TypeScript · hosted on AWS</span>
-      </footer>
+      <span className="brass-corner tl" aria-hidden="true" />
+      <span className="brass-corner tr" aria-hidden="true" />
+      <span className="brass-corner bl" aria-hidden="true" />
+      <span className="brass-corner br" aria-hidden="true" />
     </>
+  );
+}
+
+function RulerBar() {
+  const marks = Array.from({ length: 19 }, (_, i) => i);
+  return (
+    <div className="ruler-bar" aria-hidden="true">
+      <span className="ruler-label mono">CM / LAB SCALE</span>
+      <div className="ruler-ticks">
+        {marks.map((n) => (
+          <div key={n} className="ruler-cm">
+            <span>{n}</span>
+          </div>
+        ))}
+      </div>
+      <span className="ruler-label mono right">NO. 2026-MB</span>
+    </div>
   );
 }
 
 function Nav() {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
   return (
-    <nav className={`nav ${scrolled ? "scrolled" : ""}`}>
-      <a href="#top" className="logo" aria-label="Home">
-        <span>M</span>B
+    <header className={`top-nav ${scrolled ? "scrolled" : ""}`}>
+      <a href="#top" className="brand" aria-label="Mica BigEagle home">
+        <span className="brand-monogram">MB</span>
+        <span className="brand-sub mono">FIELD NOTEBOOK</span>
       </a>
-      <div className="nav-links">
-        <a href="#work">Work</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+      <nav className="nav-links" aria-label="Primary navigation">
+        <a href="#work">Field Log</a>
+        <a href="#projects">Specimens</a>
+        <a href="#skills">Apparatus</a>
+        <a href="#contact">Bench</a>
+      </nav>
+      <div className="nav-actions">
+        <a
+          className="btn btn-sm btn-forest"
+          href={LINKS.resume}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Resume PDF
+        </a>
       </div>
-      <a className="btn btn-sm" href={LINKS.resume} target="_blank" rel="noreferrer">
-        Résumé
-      </a>
-    </nav>
+    </header>
   );
 }
 
-const WORDS = ["300,000+ people", "iOS and Android", "teams that ship weekly", "the AI era"];
-
-function Rotator() {
-  const [i, setI] = useState(0);
+function FocusRotator() {
+  const [index, setIndex] = useState(0);
   useEffect(() => {
-    if (reduced()) return;
-    const t = setInterval(() => setI((n) => (n + 1) % WORDS.length), 2600);
-    return () => clearInterval(t);
+    if (isReducedMotion()) return;
+    const timer = window.setInterval(
+      () => setIndex((prev) => (prev + 1) % HERO_FOCUS_ITEMS.length),
+      3000,
+    );
+    return () => window.clearInterval(timer);
   }, []);
+
   return (
-    <span className="rotator" aria-live="polite">
-      {WORDS.map((w, n) => (
-        <span key={w} className={n === i ? "on" : n === (i - 1 + WORDS.length) % WORDS.length ? "off" : ""}>
-          {w}
-        </span>
-      ))}
+    <span className="focus-rotator" aria-live="polite">
+      {HERO_FOCUS_ITEMS[index]}
     </span>
   );
 }
 
 function Hero() {
-  const stage = useRef<HTMLDivElement>(null);
-  const move = (e: React.PointerEvent) => {
-    if (reduced() || !stage.current) return;
-    const r = stage.current.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    stage.current.style.setProperty("--rx", `${-y * 14}deg`);
-    stage.current.style.setProperty("--ry", `${x * 18}deg`);
+  const [plateIdx, setPlateIdx] = useState(0);
+  const plate = BENCH_PLATES[plateIdx];
+
+  const handleTabKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      setPlateIdx((i) => (i + 1) % BENCH_PLATES.length);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      setPlateIdx((i) => (i - 1 + BENCH_PLATES.length) % BENCH_PLATES.length);
+    }
   };
-  const leave = () => {
-    stage.current?.style.setProperty("--rx", `4deg`);
-    stage.current?.style.setProperty("--ry", `-14deg`);
-  };
+
   return (
-    <section className="hero" id="top" onPointerMove={move} onPointerLeave={leave}>
+    <section className="hero">
       <div className="hero-copy">
-        <p className="eyebrow">
-          <i className="pulse" /> Software Engineer · Minnesota · open to remote roles
+        <p className="eyebrow mono">
+          <span className="live-dot" aria-hidden="true" />
+          <span className="eyebrow-full">SPECIMEN FOLIO · MINNESOTA · OPEN TO REMOTE ROLES</span>
+          <span className="eyebrow-compact">SPECIMEN FOLIO · MN · REMOTE</span>
         </p>
-        <h1>
-          Mica
-          <br />
-          <span className="grad">BigEagle</span>
+        <h1 className="hero-title">
+          Mica <em>BigEagle</em>
         </h1>
-        <p className="lede">
-          I build mobile apps for <Rotator />
+        <p className="hero-declarative">
+          Software engineer turning repeated work into reliable software.
         </p>
-        <p className="sub">
-          React Native and TypeScript engineer with 5 years shipping to production. I make apps people rely on, and
-          tools that make other engineers faster.
+        <p className="hero-focus">
+          Currently building for <FocusRotator />
         </p>
-        <div className="ctas">
-          <a className="btn primary" href="#projects">
-            See my work <span aria-hidden>→</span>
+        <p className="hero-lead">
+          Five years shipping production React Native, TypeScript, and internal AI
+          tooling. Before code, I led night-shift fabrication and wired commercial
+          HVAC in Owatonna, MN. Today I build software that stays up, tests cleanly,
+          and respects the person holding the screen.
+        </p>
+        <div className="hero-ctas">
+          <a className="btn btn-forest" href="#projects">
+            Browse specimen cabinet <span aria-hidden="true">→</span>
           </a>
-          <a className="btn" href={`mailto:${LINKS.email}`}>
-            Get in touch
+          <a className="btn btn-paper" href={`mailto:${LINKS.email}`}>
+            Email Mica
           </a>
-          <div className="socials">
-            <a href={LINKS.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-              <GitHub />
+          <div className="hero-socials">
+            <a
+              className="icon-link"
+              href={LINKS.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub profile"
+            >
+              <GitHubIcon />
             </a>
-            <a href={LINKS.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-              <LinkedIn />
+            <a
+              className="icon-link"
+              href={LINKS.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn profile"
+            >
+              <LinkedInIcon />
             </a>
           </div>
         </div>
       </div>
-      <div className="stage" ref={stage} aria-hidden>
-        <div className="orbit" />
-        <Phone />
-        <Chip style={{ top: "12%", left: "-12%" }} d={0}>
-          <b>300k+</b> monthly users
-        </Chip>
-        <Chip style={{ top: "30%", right: "-8%" }} d={1}>
-          <b>99.98%</b> crash-free
-        </Chip>
-        <Chip style={{ bottom: "22%", left: "-10%" }} d={2}>
-          <b>100%</b> test coverage
-        </Chip>
-        <Chip style={{ bottom: "4%", right: "0%" }} d={3}>
-          <i className="ok" /> Build passed · 18m
-        </Chip>
+
+      <div className="hero-stage">
+        <div className="specimen-card" role="region" aria-label="Bench specimen metrics">
+          <span className="brass-clip" aria-hidden="true" />
+          <span className="tape-strip left" aria-hidden="true" />
+          <span className="tape-strip right" aria-hidden="true" />
+
+          <div className="bench-top">
+            <span className="mono bench-id">{plate.id}</span>
+            <span className="stamp">{plate.stamp}</span>
+          </div>
+
+          <div className="bench-tabs" role="tablist" aria-label="Highlight plates" onKeyDown={handleTabKey}>
+            {BENCH_PLATES.map((p, i) => (
+              <button
+                key={p.id}
+                id={`tab-${p.id}`}
+                type="button"
+                role="tab"
+                aria-selected={i === plateIdx}
+                aria-controls={`panel-${p.id}`}
+                tabIndex={i === plateIdx ? 0 : -1}
+                className={`bench-tab ${i === plateIdx ? "active" : ""}`}
+                onClick={() => setPlateIdx(i)}
+              >
+                {p.tab}
+              </button>
+            ))}
+          </div>
+
+          <div
+            id={`panel-${plate.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${plate.id}`}
+            className="bench-body"
+            key={plate.id}
+          >
+            <div className="bench-metric">{plate.metric}</div>
+            <h2 className="bench-title">{plate.title}</h2>
+            <p className="bench-caption">{plate.caption}</p>
+          </div>
+
+          <div className="bench-foot">
+            <span className="mono bench-source">{plate.footnote}</span>
+            <div className="bench-arrows">
+              <button
+                type="button"
+                aria-label="Previous plate"
+                onClick={() =>
+                  setPlateIdx((i) => (i - 1 + BENCH_PLATES.length) % BENCH_PLATES.length)
+                }
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                aria-label="Next plate"
+                onClick={() => setPlateIdx((i) => (i + 1) % BENCH_PLATES.length)}
+              >
+                →
+              </button>
+            </div>
+          </div>
+          <a className="bench-jump mono" href="#projects">
+            Open full specimen cabinet →
+          </a>
+        </div>
+
+        <img
+          src="/assets/botanical/hero-desk-botanical.webp"
+          alt="Botanical watercolor of potted maidenhair fern, pothos vine, brass caliper, and oak lab ruler"
+          className="hero-botanical"
+          decoding="async"
+        />
       </div>
-      <a href="#numbers" className="scroll-cue" aria-label="Scroll">
-        <span />
-      </a>
     </section>
   );
 }
 
-const Chip = ({ children, style, d }: { children: ReactNode; style: CSSProperties; d: number }) => (
-  <div className="chip float" style={{ ...style, animationDelay: `${d * -1.3}s` }}>
-    {children}
-  </div>
-);
-
-function Phone() {
-  return (
-    <div className="phone">
-      <div className="notch" />
-      <div className="screen">
-        <div className="app-top">
-          <span className="mono">9:41</span>
-          <span className="dots">
-            <i />
-            <i />
-            <i />
-          </span>
-        </div>
-        <div className="app-hello">
-          <small>Good morning</small>
-          <b>Your health, at a glance</b>
-        </div>
-        <div className="app-card glow">
-          <small>Weekly activity</small>
-          <svg viewBox="0 0 200 70" className="spark">
-            <defs>
-              <linearGradient id="sg" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stopColor="#8b7bff" stopOpacity=".55" />
-                <stop offset="1" stopColor="#8b7bff" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <path d="M0,55 C20,50 30,30 50,34 S80,52 100,38 S140,10 160,18 S190,30 200,12 L200,70 L0,70 Z" fill="url(#sg)" />
-            <path className="draw" d="M0,55 C20,50 30,30 50,34 S80,52 100,38 S140,10 160,18 S190,30 200,12" fill="none" stroke="#a99bff" strokeWidth="2.5" />
-          </svg>
-        </div>
-        <div className="app-row">
-          <div className="app-card mini">
-            <small>Visits</small>
-            <b>3</b>
-          </div>
-          <div className="app-card mini">
-            <small>Rx ready</small>
-            <b className="g">2</b>
-          </div>
-        </div>
-        <div className="app-card list">
-          {["Book a visit", "Message care team", "View claims"].map((t, i) => (
-            <div key={t} className="li" style={{ animationDelay: `${0.6 + i * 0.15}s` }}>
-              <i />
-              {t}
-              <span>›</span>
-            </div>
-          ))}
-        </div>
-        <div className="toast">
-          <i className="ok" /> Release 4.2 is live
-        </div>
-        <div className="tabbar">
-          <i className="on" />
-          <i />
-          <i />
-          <i />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Counter({ value, decimals = 0, prefix = "", suffix = "" }: { value: number; decimals?: number; prefix?: string; suffix?: string }) {
+function Counter({
+  value,
+  decimals = 0,
+  prefix = "",
+  suffix = "",
+}: {
+  value: number;
+  decimals?: number;
+  prefix?: string;
+  suffix?: string;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [n, setN] = useState(reduced() ? value : 0);
+  const [n, setN] = useState(isReducedMotion() ? value : 0);
+
   useEffect(() => {
-    if (reduced()) return;
-    const el = ref.current!;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      const t0 = performance.now();
-      const dur = 1600;
-      const tick = (t: number) => {
-        const p = Math.min(1, (t - t0) / dur);
-        setN(value * (1 - Math.pow(1 - p, 4)));
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
+    if (isReducedMotion()) {
+      setN(value);
+      return;
+    }
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        const start = performance.now();
+        const dur = 1200;
+        const tick = (now: number) => {
+          const p = Math.min(1, (now - start) / dur);
+          setN(value * (1 - Math.pow(1 - p, 4)));
+          if (p < 1) window.requestAnimationFrame(tick);
+        };
+        window.requestAnimationFrame(tick);
+      },
+      { threshold: 0.2 },
+    );
     io.observe(el);
     return () => io.disconnect();
   }, [value]);
+
   return (
     <span ref={ref}>
       {prefix}
@@ -264,274 +448,579 @@ function Counter({ value, decimals = 0, prefix = "", suffix = "" }: { value: num
   );
 }
 
-function Stats() {
+function TelemetryStrip() {
   return (
-    <section className="stats" id="numbers">
-      {STATS.map((s, i) => (
-        <div key={s.label} className="stat" data-reveal style={{ transitionDelay: `${i * 70}ms` }}>
-          <div className="stat-n">
-            <Counter {...s} />
+    <section className="telemetry" id="numbers" aria-label="Production telemetry">
+      {STATS.map((stat, idx) => (
+        <div
+          key={stat.label}
+          className="telemetry-cell"
+          data-reveal
+          style={{ transitionDelay: `${idx * 55}ms` }}
+        >
+          <div className="telemetry-value">
+            <Counter
+              value={stat.value}
+              decimals={stat.decimals}
+              prefix={stat.prefix}
+              suffix={stat.suffix}
+            />
           </div>
-          <div className="stat-l">{s.label}</div>
+          <div className="telemetry-label">{stat.label}</div>
+          <div className="telemetry-sub mono">{stat.sub}</div>
         </div>
       ))}
     </section>
   );
 }
 
-function Heading({ n, title, kicker }: { n: string; title: string; kicker: string }) {
+function BotanicalDivider({ label }: { label: string }) {
   return (
-    <header className="sec-head" data-reveal>
-      <span className="mono num">{n}</span>
-      <h2>{title}</h2>
-      <p>{kicker}</p>
-    </header>
+    <div className="botanical-divider" aria-hidden="true">
+      <span className="div-line" />
+      <svg viewBox="0 0 28 18" width="24" height="16" className="div-leaf">
+        <path
+          d="M2,15 C7,6 15,3 26,3 C22,10 15,15 6,15 Z"
+          fill="#E6ECE0"
+          stroke="#53703B"
+          strokeWidth="1.2"
+        />
+        <path d="M2,15 C9,11 16,7 24,4" fill="none" stroke="#334C22" strokeWidth="1" />
+      </svg>
+      <span className="mono div-label">{label}</span>
+      <svg viewBox="0 0 28 18" width="24" height="16" className="div-leaf flip">
+        <path
+          d="M2,15 C7,6 15,3 26,3 C22,10 15,15 6,15 Z"
+          fill="#E6ECE0"
+          stroke="#53703B"
+          strokeWidth="1.2"
+        />
+        <path d="M2,15 C9,11 16,7 24,4" fill="none" stroke="#334C22" strokeWidth="1" />
+      </svg>
+      <span className="div-line" />
+    </div>
   );
 }
 
-function Work() {
+function FieldLog() {
   return (
-    <section className="section" id="work">
-      <Heading n="01" title="Experience" kicker="From the factory floor to an app 300,000 people open every month." />
-      <ol className="timeline">
-        {EXPERIENCE.map((x, i) => (
-          <li key={x.org} className="t-item" data-reveal style={{ transitionDelay: `${i * 80}ms` }}>
-            <div className="t-dot" />
-            <article className="card" onPointerMove={spot}>
-              <div className="t-head">
-                <div>
-                  <h3>{x.role}</h3>
-                  <span className="org">{x.org}</span>
-                </div>
-                <span className="mono when">{x.when}</span>
+    <section className="section field-log" id="work">
+      <div className="field-log-head">
+        <header className="sec-head" data-reveal>
+          <span className="mono sec-num">SECTION 01</span>
+          <h2>Field Log</h2>
+          <p>
+            A chronological record from sheet metal and commercial HVAC wiring in
+            Owatonna to production mobile engineering and internal AI systems.
+          </p>
+        </header>
+        <img
+          src="/assets/botanical/specimen-fern-plate.webp"
+          alt="Botanical herbarium plate of maidenhair fern and white oak leaf"
+          className="fern-plate-accent"
+          aria-hidden="true"
+          decoding="async"
+        />
+      </div>
+
+      <ol className="log-timeline">
+        {EXPERIENCE.map((entry, idx) => (
+          <li
+            key={entry.logId}
+            className="log-item"
+            data-reveal
+            style={{ transitionDelay: `${idx * 65}ms` }}
+          >
+            <span className="log-node" aria-hidden="true" />
+            <article className="log-card">
+              <div className="log-meta-row">
+                <span className="mono log-id">{entry.logId}</span>
+                <span className="mono log-when">{entry.when}</span>
               </div>
-              {x.ladder && (
-                <div className="ladder" aria-label="Promotions">
-                  {x.ladder.map((l, j) => (
-                    <span key={l} className={j === x.ladder!.length - 1 ? "now" : ""}>
-                      {l}
+              <div className="log-head">
+                <div>
+                  <h3>{entry.role}</h3>
+                  <p className="log-org">
+                    {entry.org} <span className="log-loc">· {entry.location}</span>
+                  </p>
+                </div>
+              </div>
+              {entry.ladder && (
+                <div className="ladder" aria-label="Career progression">
+                  {entry.ladder.map((step, i) => (
+                    <span
+                      key={step}
+                      className={i === entry.ladder!.length - 1 ? "current mono" : "mono"}
+                    >
+                      {step}
                     </span>
                   ))}
                 </div>
               )}
-              <ul>
-                {x.points.map((p) => (
-                  <li key={p}>{p}</li>
+              <ul className="log-points">
+                {entry.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
                 ))}
               </ul>
-              <div className="tags">
-                {x.tags.map((t) => (
-                  <span key={t}>{t}</span>
+              <div className="tag-row">
+                {entry.tags.map((t) => (
+                  <span key={t} className="tag mono">
+                    {t}
+                  </span>
                 ))}
               </div>
             </article>
           </li>
         ))}
       </ol>
+
+      <div className="education-band" data-reveal>
+        <span className="mono edu-eyebrow">FIELD TRAINING & COURSEWORK</span>
+        <div className="edu-grid">
+          {EDUCATION.map((item) => (
+            <div key={item.program} className="edu-item">
+              <div className="edu-program">{item.program}</div>
+              <div className="edu-school">
+                {item.school} <span className="mono edu-when">· {item.when}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
 
-function Projects() {
+function SpecimenCabinet({
+  onOpenSpecimen,
+}: {
+  onOpenSpecimen: (s: Specimen, trigger?: HTMLElement | null) => void;
+}) {
+  const [category, setCategory] = useState<SpecimenCategory>("All");
+  const [query, setQuery] = useState("");
+
+  const counts = useMemo(() => {
+    const map: Record<SpecimenCategory, number> = {
+      All: SPECIMENS.length,
+      "Flagship Systems": 0,
+      "Mobile & Web": 0,
+      "Games Studio": 0,
+      "Browser Tools": 0,
+    };
+    SPECIMENS.forEach((s) => {
+      map[s.category] += 1;
+    });
+    return map;
+  }, []);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return SPECIMENS.filter((s) => {
+      const catMatch = category === "All" || s.category === category;
+      if (!catMatch) return false;
+      if (!q) return true;
+      const hay = [
+        s.id,
+        s.name,
+        s.category,
+        s.status,
+        s.metricBadge,
+        s.caption,
+        ...s.tags,
+      ]
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(q);
+    });
+  }, [category, query]);
+
   return (
-    <section className="section" id="projects">
-      <Heading n="02" title="Selected projects" kicker="Things I've built at work and on my own time." />
-      <div className="bento">
-        {PROJECTS.map((p, i) => {
-          const Tag = p.href ? "a" : "article";
-          return (
-            <Tag
-              key={p.key}
-              className={`card project ${p.big ? "big" : ""} p-${p.key}`}
-              data-reveal
-              style={{ transitionDelay: `${i * 90}ms` }}
-              onPointerMove={spot}
-              {...(p.href ? { href: p.href, target: "_blank", rel: "noreferrer" } : {})}
+    <section className="section cabinet" id="projects">
+      <header className="sec-head" data-reveal>
+        <span className="mono sec-num">SECTION 02</span>
+        <h2>Herbarium Specimen Cabinet</h2>
+        <p>
+          Eighteen cataloged builds spanning enterprise AI tooling, 3D bathymetry,
+          native Kotlin services, browser card games, and zero-telemetry Chrome
+          extensions. Select any plate to open its full field notes.
+        </p>
+      </header>
+
+      <div className="cabinet-controls" data-reveal>
+        <div className="filter-pills" role="group" aria-label="Filter specimens by category">
+          {SPECIMEN_CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              className={`filter-pill ${category === cat ? "active" : ""}`}
+              aria-pressed={category === cat}
+              onClick={() => setCategory(cat)}
             >
-              <div className="visual" aria-hidden>
-                <Visual k={p.key} />
-              </div>
-              <div className="p-body">
-                <span className="mono kicker">{p.kicker}</span>
-                <h3>
-                  {p.name} {p.href && <span className="arrow">↗</span>}
-                </h3>
-                <p>{p.blurb}</p>
-                <div className="tags">
-                  {p.tags.map((t) => (
-                    <span key={t}>{t}</span>
-                  ))}
+              <span>{cat}</span>
+              <span className="pill-count mono">{counts[cat]}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="search-row">
+          <label className="search-box">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" />
+              <path d="M13.5 13.5L17 17" strokeLinecap="round" />
+            </svg>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search specimens, stacks, or IDs (e.g. Kotlin, WebGL, SPEC-02)..."
+              aria-label="Search specimens"
+            />
+            {query && (
+              <button
+                type="button"
+                className="search-clear mono"
+                onClick={() => setQuery("")}
+                aria-label="Clear search"
+              >
+                Clear
+              </button>
+            )}
+          </label>
+          <span className="mono count-badge" aria-live="polite">
+            Showing {filtered.length} of {SPECIMENS.length} specimens
+          </span>
+        </div>
+      </div>
+
+      {filtered.length === 0 ? (
+        <div className="empty-cabinet">
+          <p>
+            No specimens match <strong>“{query}”</strong>. Clear the
+            search or switch cabinet tabs to inspect all {SPECIMENS.length} plates.
+          </p>
+          <button
+            type="button"
+            className="btn btn-paper"
+            onClick={() => {
+              setQuery("");
+              setCategory("All");
+            }}
+          >
+            Reset cabinet filters
+          </button>
+        </div>
+      ) : (
+        <div
+          className="specimen-grid"
+          data-category={query ? "search" : category}
+          data-count={filtered.length}
+        >
+          {filtered.map((specimen) => {
+            const primaryLink = specimen.links.find(
+              (l) => l.kind === "live" || l.kind === "store" || l.kind === "page",
+            );
+            return (
+              <article key={specimen.id} className="plate-card">
+                <span className="tape-strip left" aria-hidden="true" />
+                <span className="tape-strip right" aria-hidden="true" />
+
+                <div className="plate-head mono">
+                  <span className="plate-id">{specimen.id}</span>
+                  <span className="plate-status">{specimen.status}</span>
                 </div>
-              </div>
-            </Tag>
-          );
-        })}
-        <a className="card project more" href={LINKS.github} target="_blank" rel="noreferrer" data-reveal onPointerMove={spot}>
-          <GitHub />
-          <b>40+ more on GitHub</b>
-          <span>Full-stack apps, mobile experiments and tools →</span>
+
+                <button
+                  type="button"
+                  className="plate-media"
+                  onClick={(e) => onOpenSpecimen(specimen, e.currentTarget)}
+                  aria-label={`Open field notes for ${specimen.name}`}
+                >
+                  {specimen.image ? (
+                    <img
+                      src={specimen.image}
+                      alt={specimen.imageAlt ?? `${specimen.name} live preview`}
+                      loading="eager"
+                      decoding="async"
+                    />
+                  ) : (
+                    specimen.schematic && <SpecimenSchematic id={specimen.schematic} />
+                  )}
+                </button>
+
+                <div className="plate-body">
+                  <div className="plate-metric mono">{specimen.metricBadge}</div>
+                  <h3 className="plate-title">{specimen.name}</h3>
+                  <p className="plate-caption">{specimen.caption}</p>
+
+                  <div className="tag-row">
+                    {specimen.tags.slice(0, 4).map((t) => (
+                      <span key={t} className="tag mono">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="plate-actions">
+                    <button
+                      type="button"
+                      className="btn-notes mono"
+                      onClick={(e) => onOpenSpecimen(specimen, e.currentTarget)}
+                    >
+                      Field Notes
+                    </button>
+                    {primaryLink && (
+                      <a
+                        className="btn-launch mono"
+                        href={primaryLink.href}
+                        {...(primaryLink.external
+                          ? { target: "_blank", rel: "noreferrer" }
+                          : {})}
+                      >
+                        {primaryLink.label} ↗
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="cabinet-footer" data-reveal>
+        <div>
+          <span className="mono footer-eyebrow">OPEN INDEX</span>
+          <p className="cabinet-footer-title">More repositories on GitHub</p>
+          <p className="cabinet-footer-copy">
+            Browse public prototypes, open experiments, and utility scripts under Cete4.
+          </p>
+        </div>
+        <a
+          className="btn btn-paper"
+          href={LINKS.github}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <GitHubIcon /> github.com/Cete4 ↗
         </a>
       </div>
     </section>
   );
 }
 
-function Visual({ k }: { k: string }) {
-  if (k === "nexus")
-    return (
-      <svg viewBox="0 0 520 200" className="sankey-vis">
-        <defs>
-          <linearGradient id="f1" x1="0" x2="1">
-            <stop offset="0" stopColor="#7c6cff" />
-            <stop offset="1" stopColor="#21d4fd" />
-          </linearGradient>
-          <linearGradient id="f2" x1="0" x2="1">
-            <stop offset="0" stopColor="#7c6cff" />
-            <stop offset="1" stopColor="#ff6ec7" />
-          </linearGradient>
-          <linearGradient id="f3" x1="0" x2="1">
-            <stop offset="0" stopColor="#21d4fd" />
-            <stop offset="1" stopColor="#3ee6a8" />
-          </linearGradient>
-        </defs>
-        <g className="flows">
-          <path d="M40,40 C170,40 170,30 260,30 L260,90 C170,90 170,120 40,120 Z" fill="url(#f1)" />
-          <path d="M40,130 C170,130 170,150 260,150 L260,180 C170,180 170,170 40,170 Z" fill="url(#f2)" />
-          <path d="M270,30 C380,30 380,20 480,20 L480,60 C380,60 380,70 270,70 Z" fill="url(#f3)" />
-          <path d="M270,72 C380,72 380,95 480,95 L480,125 C380,125 380,92 270,92 Z" fill="url(#f3)" />
-          <path d="M270,150 C380,150 380,145 480,145 L480,180 C380,180 380,180 270,180 Z" fill="url(#f2)" />
-        </g>
-        {[
-          [30, 40, 80],
-          [30, 130, 40],
-          [260, 30, 60],
-          [260, 150, 30],
-          [480, 20, 40],
-          [480, 95, 30],
-          [480, 145, 35],
-        ].map(([x, y, h], i) => (
-          <rect key={i} x={x} y={y} width="10" height={h} rx="3" fill="#e9e7ff" />
-        ))}
-      </svg>
-    );
-  if (k === "skills")
-    return (
-      <div className="skill-grid">
-        {Array.from({ length: 24 }, (_, i) => (
-          <i key={i} style={{ animationDelay: `${(i % 7) * 0.35 + Math.floor(i / 7) * 0.2}s` }} />
-        ))}
-      </div>
-    );
-  if (k === "paydirt")
-    return (
-      <div className="score-vis">
-        <span className="chips">120</span>
-        <span className="times">×</span>
-        <span className="mult">8</span>
-        <span className="eq">= 960</span>
-      </div>
-    );
-  if (k === "cards")
-    return (
-      <div className="cards-vis">
-        {[["A", "♠"], ["K", "♥"], ["Q", "♣"], ["J", "♦"]].map(([r, s], i) => (
-          <span key={r} className={s === "♥" || s === "♦" ? "red" : ""} style={{ animationDelay: `${i * 0.35}s`, transform: `rotate(${(i - 1.5) * 7}deg)` }}>
-            {r}
-            <b>{s}</b>
-          </span>
-        ))}
-      </div>
-    );
-  if (k === "minedefense")
-    return (
-      <div className="mine-vis">
-        {["c", "c", "1", "", "1", "c", "c", "2", "T", "1", "2", "c", "c", "F", "2", "", "1", "c"].map((v, i) => (
-          <i key={i} className={v === "c" ? "cov" : v === "T" ? "tw" : v === "F" ? "flag" : v ? `n${v}` : ""}>
-            {v === "T" ? "▲" : v === "F" ? "⚑" : v === "c" ? "" : v}
-          </i>
-        ))}
-      </div>
-    );
-  if (k === "splitview")
-    return (
-      <div className="split-vis">
-        <i />
-        <b />
-        <i />
-      </div>
-    );
-  if (k === "backtolive")
-    return (
-      <div className="live-vis">
-        <i className="paused" />
-        <i className="head" />
-        <span>LIVE</span>
-      </div>
-    );
-  if (k === "meetmica")
-    return (
-      <div className="mini-phone">
-        <i />
-        <i />
-        <i />
-      </div>
-    );
-  if (k === "darkpass")
-    return (
-      <div className="pass-vis mono">
-        {"x7#Qm-2v".split("").map((c, i) => (
-          <span key={i} style={{ animationDelay: `${i * 0.12}s` }}>
-            {c}
-          </span>
-        ))}
-      </div>
-    );
-  if (k === "bedbug")
-    return (
-      <div className="bug-vis">
-        <i />
-        <span>Not a bed bug</span>
-      </div>
-    );
-  if (k === "onesmoke")
-    return (
-      <div className="smoke-vis">
-        <i className="reticle" />
-        <span className="mono">123 smokes · 7 maps</span>
-      </div>
-    );
-  if (k === "hey")
-    return (
-      <div className="notifs">
-        {["Hey you, it's me 👋", "Thinking of you ☀️", "Dinner at 7? 🍝"].map((t, i) => (
-          <div key={t} style={{ animationDelay: `${i * 1.6}s` }}>
-            <i />
-            {t}
-          </div>
-        ))}
-      </div>
-    );
+function SpecimenDrawer({
+  specimen,
+  onClose,
+  onSelect,
+}: {
+  specimen: Specimen;
+  onClose: () => void;
+  onSelect: (s: Specimen) => void;
+}) {
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const [galleryIdx, setGalleryIdx] = useState(0);
+  const currentIdx = SPECIMENS.findIndex((s) => s.id === specimen.id);
+  const prevSpec = SPECIMENS[(currentIdx - 1 + SPECIMENS.length) % SPECIMENS.length];
+  const nextSpec = SPECIMENS[(currentIdx + 1) % SPECIMENS.length];
+
+  useEffect(() => {
+    setGalleryIdx(0);
+  }, [specimen.id]);
+
+  const activeMedia = specimen.gallery?.[galleryIdx];
+
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
+
+    const onKeyDown = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [onClose]);
+
   return (
-    <div className="films">
-      {["📚", "🎬", "📖", "🍿", "🎞️"].map((e, i) => (
-        <span key={i} style={{ animationDelay: `${i * 0.4}s` }}>
-          {e}
-        </span>
-      ))}
+    <div
+      className="drawer-backdrop"
+      role="presentation"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <aside
+        className="specimen-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="drawer-title"
+      >
+        <div className="drawer-ruler" aria-hidden="true" />
+        <div className="drawer-top">
+          <div>
+            <span className="mono drawer-id">
+              {specimen.id} · {specimen.category.toUpperCase()} · {specimen.year}
+            </span>
+            <h2 id="drawer-title" className="drawer-title">
+              {specimen.name}
+            </h2>
+          </div>
+          <button
+            ref={closeBtnRef}
+            type="button"
+            className="drawer-close mono"
+            onClick={onClose}
+            aria-label="Close field notes drawer"
+          >
+            Close ×
+          </button>
+        </div>
+
+        <div className="drawer-scroll">
+          <div className="drawer-visual-wrap">
+            {specimen.gallery && specimen.gallery.length > 1 && (
+              <div className="drawer-gallery-tabs" role="tablist" aria-label="Specimen views">
+                {specimen.gallery.map((item, i) => (
+                  <button
+                    key={item.src}
+                    type="button"
+                    role="tab"
+                    aria-selected={i === galleryIdx}
+                    className={`gallery-tab mono ${i === galleryIdx ? "active" : ""}`}
+                    onClick={() => setGalleryIdx(i)}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className={`drawer-visual ${specimen.image ? "has-photo" : ""}`}>
+              {activeMedia ? (
+                <img src={activeMedia.src} alt={activeMedia.alt} />
+              ) : specimen.image ? (
+                <img
+                  src={specimen.image}
+                  alt={specimen.imageAlt ?? `${specimen.name} live preview`}
+                />
+              ) : (
+                specimen.schematic && <SpecimenSchematic id={specimen.schematic} />
+              )}
+            </div>
+          </div>
+
+          <div className="drawer-badges">
+            <span className="stamp">{specimen.status}</span>
+            <span className="mono metric-chip">{specimen.metricBadge}</span>
+          </div>
+
+          <p className="drawer-summary">{specimen.caption}</p>
+
+          <dl className="field-notes-list">
+            <div>
+              <dt className="mono">PROBLEM</dt>
+              <dd>{specimen.fieldNotes.problem}</dd>
+            </div>
+            <div>
+              <dt className="mono">ARCHITECTURE</dt>
+              <dd>{specimen.fieldNotes.architecture}</dd>
+            </div>
+            <div>
+              <dt className="mono">TRADEOFF</dt>
+              <dd>{specimen.fieldNotes.tradeoff}</dd>
+            </div>
+            {specimen.fieldNotes.outcome && (
+              <div>
+                <dt className="mono">MEASURED OUTCOME</dt>
+                <dd>{specimen.fieldNotes.outcome}</dd>
+              </div>
+            )}
+            {specimen.fieldNotes.pricing && (
+              <div>
+                <dt className="mono">PRICING MODEL</dt>
+                <dd>{specimen.fieldNotes.pricing}</dd>
+              </div>
+            )}
+          </dl>
+
+          <div className="drawer-tags">
+            <span className="mono section-mini">TAGS</span>
+            <div className="tag-row">
+              {specimen.tags.map((t) => (
+                <span key={t} className="tag mono">
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="drawer-links">
+            <span className="mono section-mini">VERIFIED LINKS</span>
+            {specimen.links.length > 0 ? (
+              <div className="drawer-link-row">
+                {specimen.links.map((link) => (
+                  <a
+                    key={link.href}
+                    className={`btn ${
+                      link.kind === "live" || link.kind === "store" ? "btn-forest" : "btn-paper"
+                    }`}
+                    href={link.href}
+                    {...(link.external ? { target: "_blank", rel: "noreferrer" } : {})}
+                  >
+                    {link.label} {link.external ? "↗" : "→"}
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <p className="availability-note">{specimen.availabilityNote}</p>
+            )}
+          </div>
+        </div>
+
+        <div className="drawer-nav">
+          <button type="button" className="drawer-step mono" onClick={() => onSelect(prevSpec)}>
+            ← {prevSpec.id}: {prevSpec.name}
+          </button>
+          <button type="button" className="drawer-step mono" onClick={() => onSelect(nextSpec)}>
+            {nextSpec.id}: {nextSpec.name} →
+          </button>
+        </div>
+      </aside>
     </div>
   );
 }
 
-function Skills() {
+function Apparatus() {
   return (
     <section className="section" id="skills">
-      <Heading n="03" title="Toolkit" kicker="What I reach for every week." />
-      <div className="marquees" data-reveal>
-        {SKILLS.map((row, i) => (
-          <div key={i} className={`marquee ${i % 2 ? "rev" : ""}`}>
-            <div className="track">
-              {[...row, ...row].map((s, j) => (
-                <span key={j}>{s}</span>
+      <header className="sec-head" data-reveal>
+        <span className="mono sec-num">SECTION 03</span>
+        <h2>Engineering Apparatus</h2>
+        <p>
+          The languages, runtimes, and bench instruments behind five years of
+          production mobile work and BigEagle LLC tools.
+        </p>
+      </header>
+
+      <div className="apparatus-grid">
+        {APPARATUS.map((tray, i) => (
+          <div
+            key={tray.code}
+            className="tray-card"
+            data-reveal
+            style={{ transitionDelay: `${i * 55}ms` }}
+          >
+            <div className="tray-head">
+              <span className="mono tray-code">{tray.code}</span>
+              <h3>{tray.title}</h3>
+            </div>
+            <div className="tray-items">
+              {tray.items.map((item) => (
+                <span key={item} className="tray-chip">
+                  {item}
+                </span>
               ))}
             </div>
           </div>
@@ -541,44 +1030,74 @@ function Skills() {
   );
 }
 
-function Contact() {
+function ContactBench({ onCopyEmail }: { onCopyEmail: () => Promise<boolean> }) {
   const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(LINKS.email);
+
+  const handleCopy = async () => {
+    const ok = await onCopyEmail();
+    if (ok) {
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = `mailto:${LINKS.email}`;
+      window.setTimeout(() => setCopied(false), 2200);
     }
   };
+
   return (
-    <section className="section contact" id="contact">
-      <div className="contact-card" data-reveal onPointerMove={spot}>
-        <span className="mono num">04</span>
-        <h2>
-          Let's build something
-          <br />
-          <span className="grad">people actually use.</span>
-        </h2>
-        <p>Open to remote software, mobile and full-stack roles, full time or contract.</p>
-        <div className="ctas center">
-          <a className="btn primary" href={`mailto:${LINKS.email}`}>
-            Email me <span aria-hidden>→</span>
+    <section className="section contact-section" id="contact">
+      <div className="contact-bench" data-reveal>
+        <span className="brass-corner-sm tl" aria-hidden="true" />
+        <span className="brass-corner-sm tr" aria-hidden="true" />
+        <span className="brass-corner-sm bl" aria-hidden="true" />
+        <span className="brass-corner-sm br" aria-hidden="true" />
+
+        <img
+          src="/assets/botanical/specimen-oak-acorn.webp"
+          alt="Botanical watercolor twig of white oak leaves, acorns, and eucalyptus"
+          className="contact-oak-accent"
+          decoding="async"
+        />
+
+        <span className="mono sec-num">DIRECT LINE · BIGEAGLE LLC</span>
+        <h2>Pull up a chair at the bench.</h2>
+        <p className="contact-lead">
+          Open to remote software, mobile, and full-stack engineering roles (full
+          time or contract), plus focused product builds with BigEagle LLC.
+        </p>
+
+        <div className="contact-ctas">
+          <a className="btn btn-forest" href={`mailto:${LINKS.email}`}>
+            Email Mica <span aria-hidden="true">→</span>
           </a>
-          <button className="btn" onClick={copy} type="button">
-            {copied ? "Copied ✓" : "Copy email"}
+          <button type="button" className="btn btn-paper" onClick={handleCopy}>
+            {copied ? `Copied: ${LINKS.email}` : "Copy email"}
           </button>
-          <a className="btn" href={LINKS.resume} target="_blank" rel="noreferrer">
-            Résumé (PDF)
+          <a
+            className="btn btn-paper"
+            href={LINKS.resume}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Resume PDF
           </a>
         </div>
-        <div className="socials center">
-          <a href={LINKS.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-            <GitHub />
+
+        <div className="contact-socials">
+          <a
+            className="icon-link"
+            href={LINKS.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+          >
+            <GitHubIcon />
           </a>
-          <a href={LINKS.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-            <LinkedIn />
+          <a
+            className="icon-link"
+            href={LINKS.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+          >
+            <LinkedInIcon />
           </a>
         </div>
       </div>
@@ -586,13 +1105,44 @@ function Contact() {
   );
 }
 
-const GitHub = () => (
-  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden>
+function Footer() {
+  return (
+    <footer className="sheet-footer">
+      <div className="footer-main">
+        <span>© 2026 Mica BigEagle · BigEagle LLC · Minnesota</span>
+        <nav className="footer-links mono" aria-label="Documentation links">
+          <a href={LINKS.guides}>Guides</a>
+          <a href={LINKS.compare}>Compare</a>
+          <a href={LINKS.llmsTxt}>llms.txt</a>
+          <a href={LINKS.aiJson}>ai.json</a>
+          <a href={LINKS.resume} target="_blank" rel="noreferrer">
+            Resume
+          </a>
+        </nav>
+        <span className="mono footer-stack">
+          React + TypeScript · Hosted on AWS Amplify
+        </span>
+      </div>
+      <p className="footer-colophon mono">
+        Zero trackers on local tools. Privacy policies live at{" "}
+        <a href="/meetmica-privacy">/meetmica-privacy</a>,{" "}
+        <a href="/split-view-tools-privacy">/split-view-tools-privacy</a>,{" "}
+        <a href="/many-timers-privacy">/many-timers-privacy</a>,{" "}
+        <a href="/back-to-live-privacy">/back-to-live-privacy</a>, and{" "}
+        <a href="/studio-dark-privacy">/studio-dark-privacy</a>.
+      </p>
+    </footer>
+  );
+}
+
+const GitHubIcon = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
     <path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z" />
   </svg>
 );
-const LinkedIn = () => (
-  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden>
+
+const LinkedInIcon = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
     <path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z" />
   </svg>
 );

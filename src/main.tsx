@@ -1,7 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/fraunces/wght-italic.css";
 import "@fontsource-variable/inter";
-import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/jetbrains-mono";
 import "./styles.css";
 import { App } from "./App";
@@ -22,17 +23,24 @@ import lifeNexusPrivacy from "./lifenexus-privacy.html?raw";
 // /many-timers-terms: the Many Timers terms of use.
 // /back-to-live: the Back to Live Chrome extension's homepage and support page (#support); /back-to-live-privacy: its privacy policy.
 // /studio-dark-privacy: the Studio Dark Chrome extension's privacy policy (dark mode for TikTok Studio).
-// /lifenexus: the home page of LifeNexus, the owner's private dashboard; /lifenexus-privacy: its privacy policy. Google asks for both
-// before a sign-in screen may leave Testing. Neither is listed by search engines.
-const standalone: Record<string, string> = { "/meetmica-privacy": privacyPolicy, "/split-view-tools-privacy": splitViewPrivacy, "/many-timers-privacy": manyTimersPrivacy, "/many-timers-terms": manyTimersTerms, "/back-to-live": backToLive, "/back-to-live-privacy": backToLivePrivacy, "/studio-dark-privacy": studioDarkPrivacy, "/lifenexus": lifeNexus, "/lifenexus-privacy": lifeNexusPrivacy };
+// /lifenexus: the home page of LifeNexus, the owner's private dashboard; /lifenexus-privacy: its privacy policy.
+const standalone: Record<string, string> = {
+  "/meetmica-privacy": privacyPolicy,
+  "/split-view-tools-privacy": splitViewPrivacy,
+  "/many-timers-privacy": manyTimersPrivacy,
+  "/many-timers-terms": manyTimersTerms,
+  "/back-to-live": backToLive,
+  "/back-to-live-privacy": backToLivePrivacy,
+  "/studio-dark-privacy": studioDarkPrivacy,
+  "/lifenexus": lifeNexus,
+  "/lifenexus-privacy": lifeNexusPrivacy,
+};
 const page = standalone[location.pathname.replace(/\/$/, "")];
 if (page) {
   document.open();
   document.write(page);
   document.close();
 } else {
-  // The canonical address is set here, not in index.html: the standalone pages above are served from the same
-  // index.html first, and a canonical there would point each of them at the home page.
   if (location.pathname === "/" && !document.querySelector('link[rel="canonical"]')) {
     const canonical = document.createElement("link");
     canonical.rel = "canonical";

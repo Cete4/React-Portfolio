@@ -1,25 +1,50 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "1.1",
   "name": "Mica BigEagle & BigEagle LLC",
   "url": "https://www.micah-bigeagle.com/",
   "publisher": {
     "name": "BigEagle LLC",
-    "url": "https://www.micah-bigeagle.com"
+    "url": "https://www.micah-bigeagle.com/"
   },
   "category": "Software engineering portfolio and independent software studio",
-  "summary": "Portfolio of Software Engineer Mica BigEagle (300,000+ monthly active users, 99.98% crash-free React Native apps, AI developer tooling) and BigEagle LLC flagship products.",
+  "summary": "Field notebook portfolio of Software Engineer Mica BigEagle (300,000+ monthly active patients, 99.98% crash-free React Native apps, 100% AI-assisted test coverage, internal AI skills platform for 10+ teams) and BigEagle LLC software studio.",
+  "metrics": {
+    "monthlyActivePatients": "300,000+",
+    "crashFreeSessions": "99.98%",
+    "testCoverage": "100%",
+    "internalSkillsTeams": "10+",
+    "internalSkillsCount": "100+",
+    "estimatedTimeSaved": "~1 hour per developer per day",
+    "mobileCiBuildTime": "<20 minutes",
+    "eagleCardGamesLive": 36,
+    "oneSmokeLineups": 52,
+    "depthDropOfflineLakes": 7
+  },
   "capabilities": [
     "Production React Native, iOS, and Android architecture (300,000+ MAU, 99.98% crash-free)",
-    "TypeScript, React, Next.js, and static high-performance web systems",
-    "AI developer tooling and internal skills-sharing platforms",
-    "Offline-capable rendering pipelines and bathymetric DEM visualization",
-    "Machine-first static SEO, structured JSON-LD schemas, and AI discovery manifests",
-    "Privacy-by-design browser extensions and client-side Web Crypto utilities"
+    "AI developer tooling and internal skills-sharing platforms (10+ teams, 100+ skills)",
+    "TypeScript, React, Next.js 16, and zero-overhead static HTML systems",
+    "Native Kotlin Android IMEs (Gaussian touch + trie decoder) and Wear OS Compose M3 apps",
+    "Offline bathymetric DEM and Three.js WebGL 3D lakebed visualization",
+    "Privacy-by-design Manifest V3 Chrome extensions and client-side Web Crypto utilities",
+    "Machine-first static SEO, JSON-LD @graph schemas, llms.txt, and ai.json manifests"
+  ],
+  "liveProducts": [
+    { "id": "SPEC-02", "name": "DepthDrop", "url": "https://depthdrop-app.web.app/" },
+    { "id": "SPEC-04", "name": "One Smoke", "url": "https://one-smoke-cs2.web.app/" },
+    { "id": "SPEC-05", "name": "Is This a Bed Bug?", "url": "https://is-this-a-bed-bug.web.app/" },
+    { "id": "SPEC-06", "name": "DarkPass", "url": "https://darkpassword.com/" },
+    { "id": "SPEC-12", "name": "Eagle Card Games", "url": "https://eaglecardgames.com/" },
+    { "id": "SPEC-13", "name": "Paydirt", "url": "https://eaglecardgames.com/paydirt/" },
+    { "id": "SPEC-14", "name": "MineDefense", "url": "https://eaglecardgames.com/minedefense/" },
+    { "id": "SPEC-15", "name": "Split View Tools", "url": "https://chromewebstore.google.com/detail/split-view-tools-open-lin/igdpmphfjpnmhgndeeeocbbnegdmbged" },
+    { "id": "SPEC-16", "name": "Back to Live", "url": "https://chromewebstore.google.com/detail/back-to-live-jump-to-live/nhiknjnnjffaifcnmmkjdfjnaaacjhem" }
   ],
   "endpoints": {
     "llmsTxt": "https://www.micah-bigeagle.com/llms.txt",
     "sitemap": "https://www.micah-bigeagle.com/sitemap.xml",
     "guides": "https://www.micah-bigeagle.com/guides/",
-    "compare": "https://www.micah-bigeagle.com/compare/"
+    "compare": "https://www.micah-bigeagle.com/compare/",
+    "resumePdf": "https://www.micah-bigeagle.com/Mica-BigEagle-Resume.pdf"
   }
 }

@@ -1,34 +1,44 @@
 # Mica BigEagle & BigEagle LLC
 
-> Software Engineer shipping React Native apps to 300,000+ monthly users at 99.98% crash-free, and founder of BigEagle LLC. Built by BigEagle LLC.
+> Software Engineer shipping React Native apps to 300,000+ monthly active patients at 99.98% crash-free sessions, and founder of BigEagle LLC in Minnesota.
 
 ## Profile & Entity
 - Engineer: Mica BigEagle (Software Engineer, Optum; Minnesota, open to remote roles)
-- Studio / Publisher: BigEagle LLC (https://www.micah-bigeagle.com)
+- Background: Night-shift manufacturing team lead (Climate by Design International, Aug 2016 to Aug 2018), commercial HVAC electrical wirer (Daikin Applied, Jan 2020 to Aug 2021), contractor via York Solutions (Aug 2021 to Oct 2022), full-time Software Engineer at Optum (Dec 2021 to present)
+- Studio / Publisher: BigEagle LLC (https://www.micah-bigeagle.com/)
 - GitHub: https://github.com/Cete4
 - LinkedIn: https://www.linkedin.com/in/micah-bigeagle-ba5b3b1ba/
 - Resume: https://www.micah-bigeagle.com/Mica-BigEagle-Resume.pdf
 
 ## Production Track Record
-- Mobile scale: 300,000+ monthly active users across iOS and Android (React Native, TypeScript)
+- Mobile scale: 300,000+ monthly active patients across iOS and Android (React Native, TypeScript)
 - Reliability: 99.98% crash-free sessions with zero major outages
 - Testing: 100% test coverage supported by AI-assisted test generation
-- Developer platform: Internal AI skills-sharing platform adopted by 10+ teams with 100+ reusable skills (~1 hour saved per developer per day)
-- CI speed: Sub-20-minute iOS and Android Bitrise builds
+- Developer platform: Internal AI skills-sharing platform (2026) adopted by 10+ teams with 100+ reusable skills (~1 hour saved per developer per day)
+- CI speed: Sub-20-minute iOS and Android builds on Bitrise
 
-## Flagship Work
-- Nexus: Personal OS built with Next.js 16, TypeScript, Auth.js, d3, and Obsidian/Claude Code workflows
-- Eagle Card Games (https://eaglecardgames.com/): 36 browser card and puzzle games, solver-verified daily deals, roguelike variants (Paydirt, Honeycomb, Webspinner, Scarab, Summit, MineDefense), Expo + React Native Web + Android
-- DarkPass (https://darkpassword.com/): Client-side Web Crypto password, passphrase, and PIN generator with zero server storage
-- Split View Tools: Manifest V3 Chrome extension for split-view link opening
-- Back to Live (https://www.micah-bigeagle.com/back-to-live): Manifest V3 Chrome extension returning paused YouTube live streams to the live edge
+## Flagship & Live Specimens
+- Optum AI Skills Platform (internal, 2026): Cross-team AI skills registry adopted by 10+ teams with 100+ reusable skills
+- DepthDrop (https://depthdrop-app.web.app/): Offline 3D lake bathymetry across 7 MN/WI/MI DNR lakes with Three.js WebGL, sonar cross-section, Kalman GPS, and Wear OS tile; live 3D demo at https://depthdrop-app.web.app/app/?demo=1
+- Nexus (private architecture showcase): Personal OS built with Next.js 16, TypeScript, Auth.js v5, d3, and version-controlled Markdown workflows
+- One Smoke (https://one-smoke-cs2.web.app/): Zero-GPU CS2 smoke lineups covering 52 filmed essential throws across 7 active maps, 3D stand/walk-up stills, 4x aim loupes, offline SW, and zero tracking
+- Is This a Bed Bug? (https://is-this-a-bed-bug.web.app/): Client-resized Claude vision insect triage via AWS Lambda + DynamoDB hard spending cap ($45 total / 60 per day), zero photo retention
+- DarkPass (https://darkpassword.com/): Client-side Web Crypto password, passphrase, and PIN generator using the EFF large wordlist with zero dependencies (source: https://github.com/Cete4/darkpass)
+- Eagle Card Games (https://eaglecardgames.com/): 36 live browser card and puzzle games from one Expo + React Native codebase, solver-verified daily deals, accessibility modes, and Android build
+- Paydirt (https://eaglecardgames.com/paydirt/): Klondike Solitaire roguelike driving 5 variants on a shared run engine tuned with Firebase Remote Config
+- MineDefense (https://eaglecardgames.com/minedefense/): 20-wave Minesweeper and tower defense hybrid
+- Split View Tools (https://chromewebstore.google.com/detail/split-view-tools-open-lin/igdpmphfjpnmhgndeeeocbbnegdmbged): Manifest V3 Chrome extension for right/left split and 2 to 4 pane stacked layouts with zero data collection
+- Back to Live (https://chromewebstore.google.com/detail/back-to-live-jump-to-live/nhiknjnnjffaifcnmmkjdfjnaaacjhem): Zero-permission Manifest V3 Chrome extension snapping paused YouTube live streams to the live edge (homepage: https://www.micah-bigeagle.com/back-to-live)
+- Plain Keys (Android Kotlin IME, pre-release): 1.9 MB zero-permission keyboard with 47k-word / 288k-pair Gaussian touch + trie decoder (6.7% error at sigma 0.25 vs 22.3% classic spellcheck)
+- Many Timers (Wear OS Kotlin + Compose M3, pre-release): Up to 40 concurrent named timers with exact alarms and watch face complication
+- MeetMica (Expo Router, private repo): Installable iOS/Android/web portfolio using AWS Lambda + SES and Firebase Analytics
+- HeyYouItsMe (https://github.com/Cete4/HeyYouItsMe): React Native + Kotlin Spring Boot + PostgreSQL push notification app
+- Novel Films (https://cete4.github.io/NovelFilms/): Multi-API book and movie matcher (source: https://github.com/Cete4/NovelFilms)
 
-## Core Pages
-- [Portfolio Home](https://www.micah-bigeagle.com/): Production experience, metrics, selected flagship projects, toolkit, and contact.
+## Core Pages & Documentation
+- [Portfolio Home](https://www.micah-bigeagle.com/): Field log, verified telemetry, 18-specimen herbarium cabinet, apparatus, and contact.
 - [Back to Live](https://www.micah-bigeagle.com/back-to-live): Chrome extension homepage and support documentation.
-
-## Guides
-- [Engineering Notes & Architecture Guides](https://www.micah-bigeagle.com/guides/): 99.98% crash-free React Native architecture, offline bathymetric DEM/3D rendering pipelines, and machine-first static web performance.
-
-## Comparisons
-- [Architecture Tradeoffs Comparison](https://www.micah-bigeagle.com/compare/): Factual engineering matrix comparing static pre-rendered HTML vs SPA shells, Expo/React Native vs native Kotlin IMEs, and deterministic schemas vs unindexed apps.
+- [Engineering Guides](https://www.micah-bigeagle.com/guides/): Architecture notes on 99.98% crash-free React Native, offline bathymetric DEM/3D pipelines, and machine-first static web systems.
+- [Architecture Tradeoffs](https://www.micah-bigeagle.com/compare/): Matrix comparing static HTML vs SPA shells, Expo/React Native vs native Kotlin IMEs, and deterministic schemas vs unindexed apps.
+- [AI Manifest](https://www.micah-bigeagle.com/ai.json): Structured JSON capability and endpoint manifest.
+- [Sitemap](https://www.micah-bigeagle.com/sitemap.xml): Canonical indexable URLs.

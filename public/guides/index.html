@@ -3,104 +3,289 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Engineering Notes &amp; Architecture Guides | Mica BigEagle &amp; BigEagle LLC</title>
-<meta name="description" content="Technical engineering notes on 99.98% crash-free React Native architecture, offline bathymetric DEM/3D rendering, and machine-first static web performance." />
+<title>Field Guides &amp; Architecture Notes | Mica BigEagle &amp; BigEagle LLC</title>
+<meta name="description" content="Engineering field guides on 99.98% crash-free React Native architecture, offline bathymetric DEM/3D rendering in DepthDrop, and machine-first static web systems." />
 <link rel="canonical" href="https://www.micah-bigeagle.com/guides/" />
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Index" />
 <link rel="alternate" type="application/json" href="/ai.json" title="AI Manifest" />
-<meta name="theme-color" content="#07070c" />
-<meta property="og:title" content="Engineering Notes &amp; Architecture Guides | Mica BigEagle" />
-<meta property="og:description" content="99.98% crash-free React Native reliability, offline DEM/3D rendering, and machine-first static web engineering notes by BigEagle LLC." />
+<meta name="theme-color" content="#FAF6EE" />
+<meta property="og:title" content="Field Guides &amp; Architecture Notes | Mica BigEagle" />
+<meta property="og:description" content="99.98% crash-free React Native reliability, offline 3D lake bathymetry in DepthDrop, and machine-first static web engineering notes by BigEagle LLC." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://www.micah-bigeagle.com/guides/" />
 <meta property="og:site_name" content="Mica BigEagle" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="https://www.micah-bigeagle.com/assets/botanical/og-card.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://www.micah-bigeagle.com/assets/botanical/og-card.png" />
 <link rel="icon" href="/favicon.ico" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","name":"BigEagle LLC","url":"https://www.micah-bigeagle.com"},
+{"@type":"Organization","name":"BigEagle LLC","url":"https://www.micah-bigeagle.com/"},
 {"@type":"Person","name":"Mica BigEagle","url":"https://www.micah-bigeagle.com/"},
-{"@type":"TechArticle","headline":"Engineering Notes & Architecture Guides","url":"https://www.micah-bigeagle.com/guides/","description":"Production architecture notes covering React Native reliability, offline bathymetric DEM/3D rendering, and machine-first static web performance.","author":{"@type":"Person","name":"Mica BigEagle"},"publisher":{"@type":"Organization","name":"BigEagle LLC","url":"https://www.micah-bigeagle.com"},"mainEntityOfPage":"https://www.micah-bigeagle.com/guides/"}
+{"@type":"TechArticle","headline":"Field Guides & Architecture Notes","url":"https://www.micah-bigeagle.com/guides/","description":"Production architecture notes covering 99.98% crash-free React Native reliability, offline bathymetric DEM/3D rendering in DepthDrop, and machine-first static web performance.","author":{"@type":"Person","name":"Mica BigEagle"},"publisher":{"@type":"Organization","name":"BigEagle LLC","url":"https://www.micah-bigeagle.com/"},"mainEntityOfPage":"https://www.micah-bigeagle.com/guides/"}
 ]}
 </script>
 <style>
-  :root { color-scheme: dark; --bg:#07070c; --surface:#11111a; --line:#262638; --text:#f3f4f8; --muted:#a1a6b8; --accent:#9b8cff; --accent-ink:#090910; }
+  :root {
+    color-scheme: light;
+    --paper: #FAF6EE;
+    --sheet: #FFFDF9;
+    --grid: rgba(167, 184, 150, 0.24);
+    --line: #C7D3BA;
+    --line-strong: #A7B896;
+    --ink: #1E2820;
+    --forest: #334C22;
+    --moss: #53703B;
+    --walnut: #745135;
+    --walnut-soft: #825D40;
+    --brass: #A8823E;
+    --sage-tint: #EFF3E8;
+  }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  header, main, footer { width:min(100% - 32px, 820px); margin-inline:auto; }
-  header { display:flex; justify-content:space-between; align-items:center; padding:22px 0; border-bottom:1px solid var(--line); }
-  a { color:var(--accent); }
-  header a.brand { color:var(--text); text-decoration:none; font-weight:700; }
-  header a.nav-btn { text-decoration:none; padding:8px 14px; border:1px solid var(--line); border-radius:10px; color:var(--text); font-size:0.9rem; }
-  main { padding:36px 0 48px; }
-  h1 { font-size:clamp(1.8rem,4.5vw,2.5rem); line-height:1.15; margin:0 0 12px; letter-spacing:-0.02em; }
-  h2 { font-size:1.3rem; margin:38px 0 12px; border-top:1px solid var(--line); padding-top:26px; }
-  p, li { color:var(--muted); }
-  strong { color:var(--text); }
-  code { font-family:ui-monospace,"Cascadia Code",Consolas,monospace; background:var(--surface); padding:0.12em 0.4em; border-radius:5px; font-size:0.9em; color:var(--text); }
-  .table-wrap { overflow-x:auto; margin:16px 0; }
-  table { width:100%; border-collapse:collapse; font-size:0.94rem; }
-  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { color:var(--text); font-size:0.8rem; text-transform:uppercase; letter-spacing:0.05em; }
-  td { color:var(--muted); }
-  .cta { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px; margin-top:36px; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
-  .cta p { margin:0; color:var(--text); }
-  .cta a { display:inline-block; background:var(--accent); color:var(--accent-ink); font-weight:700; text-decoration:none; padding:10px 18px; border-radius:10px; }
-  footer { padding:24px 0 44px; border-top:1px solid var(--line); color:var(--muted); font-size:0.88rem; }
+  body {
+    margin: 0;
+    padding: 24px clamp(12px, 3vw, 36px) 40px;
+    color: var(--ink);
+    font: 16px/1.68 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-color: #6B4A2E;
+    background-image:
+      radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 240, 210, 0.14), transparent 70%),
+      url("/assets/botanical/wood-desk-grain.webp");
+    background-repeat: no-repeat, repeat;
+    background-size: auto, 640px 360px;
+    min-height: 100vh;
+  }
+  .folio {
+    position: relative;
+    max-width: 1040px;
+    margin: 0 auto;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    border: 1px solid rgba(116, 81, 53, 0.45);
+    box-shadow:
+      0 34px 76px rgba(24, 13, 5, 0.56),
+      0 8px 22px rgba(24, 13, 5, 0.34),
+      inset 0 0 0 1px rgba(255, 253, 249, 0.7);
+    overflow: hidden;
+  }
+  .ruler {
+    height: 18px;
+    background-color: #EFE5D3;
+    background-image:
+      repeating-linear-gradient(to right, var(--walnut-soft) 0 1px, transparent 1px 10px),
+      repeating-linear-gradient(to right, var(--walnut) 0 1.5px, transparent 1.5px 50px);
+    background-size: 100% 5px, 100% 10px;
+    background-position: bottom left;
+    background-repeat: repeat-x;
+    border-bottom: 1px solid var(--brass);
+  }
+  header, main, footer {
+    position: relative;
+    padding-inline: clamp(20px, 5vw, 56px);
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-block: 22px;
+    border-bottom: 1px solid var(--line-strong);
+    background: rgba(250, 246, 238, 0.85);
+  }
+  a { color: var(--moss); }
+  a:hover { color: var(--forest); }
+  header a.brand {
+    color: var(--forest);
+    text-decoration: none;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  header a.nav-btn {
+    text-decoration: none;
+    padding: 8px 15px;
+    border: 1px solid var(--moss);
+    border-radius: 4px;
+    background: var(--sheet);
+    color: var(--forest);
+    font: 600 0.85rem/1 ui-monospace, "Cascadia Code", Consolas, monospace;
+    letter-spacing: 0.03em;
+  }
+  header a.nav-btn:hover { background: var(--sage-tint); }
+  .corner-plant {
+    position: absolute;
+    top: 86px;
+    right: 0;
+    width: min(22vw, 200px);
+    height: auto;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.9;
+  }
+  main { padding-block: 40px 52px; }
+  .eyebrow {
+    font: 600 0.75rem/1.4 ui-monospace, "Cascadia Code", Consolas, monospace;
+    letter-spacing: 0.14em;
+    color: var(--walnut-soft);
+    margin: 0 0 12px;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4.6vw, 2.9rem);
+    line-height: 1.12;
+    margin: 0 0 14px;
+    color: var(--forest);
+    letter-spacing: -0.02em;
+    max-width: 18ch;
+  }
+  .intro {
+    font-size: 1.08rem;
+    max-width: 60ch;
+    color: #2E3A30;
+    margin: 0 0 28px;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.45rem;
+    color: var(--forest);
+    margin: 38px 0 12px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-strong);
+  }
+  p, li { color: #2D382F; max-width: 68ch; }
+  li { margin-bottom: 8px; }
+  strong { color: var(--ink); }
+  code {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    background: var(--sage-tint);
+    border: 1px solid var(--line);
+    padding: 0.12em 0.38em;
+    border-radius: 3px;
+    font-size: 0.88em;
+    color: var(--forest);
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 18px 0;
+    background: var(--sheet);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 6px 18px rgba(51, 76, 34, 0.06);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+  th, td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: 0; }
+  th {
+    background: var(--sage-tint);
+    color: var(--forest);
+    font: 700 0.76rem/1.3 ui-monospace, "Cascadia Code", Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .cta {
+    background: var(--sheet);
+    border: 1px solid var(--line-strong);
+    border-left: 4px solid var(--moss);
+    padding: 22px 24px;
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cta p { margin: 0; color: var(--ink); }
+  .cta a {
+    display: inline-block;
+    background: var(--forest);
+    color: var(--paper);
+    font: 600 0.9rem/1 ui-monospace, "Cascadia Code", Consolas, monospace;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 4px;
+  }
+  .cta a:hover { background: var(--moss); color: var(--paper); }
+  footer {
+    padding-block: 22px 30px;
+    border-top: 1px solid var(--line-strong);
+    background: rgba(239, 243, 232, 0.45);
+    color: var(--walnut-soft);
+    font-size: 0.88rem;
+  }
+  footer p { margin: 0; max-width: none; }
+  @media (max-width: 680px) {
+    .corner-plant { width: 130px; opacity: 0.55; }
+    h1 { max-width: 14ch; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="/">&larr; Mica BigEagle</a>
-  <a class="nav-btn" href="/compare/">Architecture Tradeoffs</a>
-</header>
+<div class="folio">
+  <div class="ruler" aria-hidden="true"></div>
+  <img src="/assets/botanical/specimen-pothos-corner.webp" alt="" class="corner-plant" aria-hidden="true" />
+  <header>
+    <a class="brand" href="/">&larr; Mica BigEagle · Field Notebook</a>
+    <a class="nav-btn" href="/compare/">Tradeoffs Matrix</a>
+  </header>
 
-<main>
-  <h1>Engineering Notes &amp; Architecture Guides</h1>
-  <p>Concrete architectural patterns from production mobile software, offline spatial rendering, and machine-first static web systems built by Mica BigEagle and BigEagle LLC.</p>
+  <main>
+    <p class="eyebrow">FIELD GUIDE MONOGRAPH · SECTION A</p>
+    <h1>Field Guides &amp; Architecture Notes</h1>
+    <p class="intro">Practical notes drawn from production mobile apps serving 300,000+ monthly active patients, offline 3D lakebed rendering in DepthDrop, and machine-first static web publishing across BigEagle LLC.</p>
 
-  <h2>1. 99.98% crash-free React Native architecture</h2>
-  <p>Operating a React Native application across iOS and Android for more than 300,000 monthly active users requires treating reliability as a build-time invariant rather than a post-release patch loop. The core disciplines that sustain 99.98% crash-free sessions are straightforward and repeatable:</p>
-  <ul>
-    <li><strong>Strict boundary typing and runtime guards:</strong> TypeScript catches shape drift at compile time, while runtime parsers validate API payloads, deep links, and persisted storage before state reducers or navigation stacks consume them.</li>
-    <li><strong>Deterministic CI under 20 minutes:</strong> Fast Bitrise pipelines run unit tests, static checks, and signed iOS/Android builds early enough that engineers fix regressions inside the same pull request instead of batching risky merges.</li>
-    <li><strong>AI-assisted 100% test coverage with real assertions:</strong> Automated generation accelerates edge-case coverage across null payloads, offline retries, and permission denials so high-risk flows remain locked against regressions.</li>
-    <li><strong>Graceful error boundaries:</strong> Feature modules isolate rendering faults behind recoverable fallback screens rather than tearing down the root JavaScript runtime.</li>
-    <li><strong>Release telemetry before rollout expansion:</strong> Staged exposure tied to session crash-free ratios prevents minor device-specific native faults from impacting the wider user base.</li>
-  </ul>
+    <h2>1. Sustaining 99.98% crash-free React Native at 300k+ MAU</h2>
+    <p>Operating a React Native application across iOS and Android for more than 300,000 monthly active patients requires treating reliability as a build-time invariant rather than a post-release patch loop. The core disciplines that sustain 99.98% crash-free sessions are straightforward and repeatable:</p>
+    <ul>
+      <li><strong>Strict boundary typing and runtime guards:</strong> TypeScript catches shape drift at compile time, while runtime parsers validate API payloads, deep links, and persisted storage before state reducers or navigation stacks consume them.</li>
+      <li><strong>Deterministic CI under 20 minutes:</strong> Fast Bitrise pipelines run unit tests, static checks, and signed iOS and Android builds early enough that engineers fix regressions inside the same pull request instead of batching risky merges.</li>
+      <li><strong>AI-assisted 100% test coverage with real assertions:</strong> Automated generation accelerates edge-case coverage across null payloads, offline retries, and permission denials so high-risk flows remain locked against regressions.</li>
+      <li><strong>Graceful error boundaries:</strong> Feature modules isolate rendering faults behind recoverable fallback screens rather than tearing down the root JavaScript runtime.</li>
+      <li><strong>Release telemetry before rollout expansion:</strong> Staged exposure tied to session crash-free ratios prevents minor device-specific native faults from impacting the wider user base.</li>
+    </ul>
 
-  <h2>2. Offline bathymetric DEM &amp; 3D rendering pipelines</h2>
-  <p>When rendering digital elevation models (DEMs) and underwater bathymetry without guaranteed cell service, bandwidth and GPU frame budgets become first-class constraints. Pre-baking tiles and keeping the runtime shader path simple eliminates network stalls on mobile hardware.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Stage</th><th>Design Choice</th><th>Operational Benefit</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Source ingestion</strong></td><td>Convert raw elevation rasters into quantized tiled grids offline</td><td>Removes server-side resampling latency and reduces asset footprint</td></tr>
-        <tr><td><strong>Storage format</strong></td><td>Compact binary/heightmap tiles with predictable bounds</td><td>Fast incremental reads and deterministic local caching</td></tr>
-        <tr><td><strong>Contour &amp; mesh build</strong></td><td>Pre-computed LOD pyramid per zoom tier</td><td>Avoids vertex spikes when panning across steep depth drops</td></tr>
-        <tr><td><strong>Frame budget</strong></td><td>Simple shading passes and bounded draw calls</td><td>Stable frame pacing on mid-tier phones without thermal throttling</td></tr>
-        <tr><td><strong>Offline fallback</strong></td><td>Bundle region metadata locally alongside cached tiles</td><td>Depth lookups remain usable with zero radio connectivity</td></tr>
-      </tbody>
-    </table>
-  </div>
+    <h2>2. Offline bathymetric DEM &amp; 3D rendering pipelines (DepthDrop)</h2>
+    <p>DepthDrop bundles 7 Minnesota, Wisconsin, and Michigan DNR lake charts offline (Minnetonka, Medicine Lake, Bde Maka Ska, Lake Harriet, White Bear Lake, Higgins Lake, and Lake Mendota) inside a Three.js WebGL cutaway viewer with sonar cross-sections and Kalman-smoothed GPS. Pre-baking elevation tiles keeps frame pacing flat when cell reception disappears.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Stage</th><th>Design Choice</th><th>Operational Benefit</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Source ingestion</strong></td><td>Convert raw DNR elevation rasters into quantized tiled grids offline</td><td>Removes server-side resampling latency and trims asset footprint</td></tr>
+          <tr><td><strong>Storage format</strong></td><td>Compact binary heightmap tiles with predictable bounds</td><td>Fast incremental reads and deterministic local caching</td></tr>
+          <tr><td><strong>Contour &amp; mesh build</strong></td><td>Pre-computed LOD pyramid per zoom tier</td><td>Avoids vertex spikes when panning across steep depth drops</td></tr>
+          <tr><td><strong>Frame budget</strong></td><td>Simple shading passes and bounded draw calls in Three.js</td><td>Stable frame pacing on mid-tier phones without thermal throttling</td></tr>
+          <tr><td><strong>Offline fallback</strong></td><td>Bundle region metadata and Kalman GPS locally with cached tiles</td><td>Depth lookups remain usable with zero radio connectivity</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-  <h2>3. Machine-first static web performance</h2>
-  <p>Modern websites serve both human readers and automated retrieval agents. Shipping clean static HTML alongside structured discovery endpoints gives crawlers exact facts with minimal parsing cost and keeps Time to First Byte fast globally.</p>
-  <ul>
-    <li><strong>Explicit crawler policy:</strong> <code>/robots.txt</code> declares clear <code>Allow: /</code> directives for search and AI crawlers alongside <code>Content-Signal</code> preferences and the sitemap URL.</li>
-    <li><strong>Structured indexes:</strong> <code>/llms.txt</code> summarizes product specifications and core links in plain Markdown, while <code>/ai.json</code> exposes a versioned JSON manifest naming publisher identity (<code>BigEagle LLC</code>), capabilities, and canonical endpoints.</li>
-    <li><strong>Deterministic schema.org JSON-LD:</strong> Valid <code>@graph</code> blocks link <code>Organization</code>, <code>Person</code>, <code>WebSite</code>, and article/application entities directly inside the document <code>&lt;head&gt;</code>.</li>
-    <li><strong>Zero-overhead static delivery:</strong> Hosting pre-built HTML, CSS, and assets directly on CDN edge infrastructure eliminates cold starts, lowers attack surface, and ensures predictable caching headers.</li>
-  </ul>
+    <h2>3. Machine-first static web performance</h2>
+    <p>Modern websites serve both human readers and automated retrieval agents. Shipping clean static HTML alongside structured discovery endpoints gives crawlers exact facts with minimal parsing cost and keeps Time to First Byte fast globally. Live examples include <a href="https://one-smoke-cs2.web.app/" target="_blank" rel="noreferrer">One Smoke</a> (52 CS2 lineups, roughly 28 to 31 KB gzipped), <a href="https://is-this-a-bed-bug.web.app/" target="_blank" rel="noreferrer">Is This a Bed Bug?</a>, and <a href="https://altman-claims-ledger.web.app/" target="_blank" rel="noreferrer">Altman Claims Ledger</a>.</p>
+    <ul>
+      <li><strong>Explicit crawler policy:</strong> <code>/robots.txt</code> declares clear <code>Allow: /</code> directives for search and AI crawlers alongside <code>Content-Signal</code> preferences and the sitemap URL.</li>
+      <li><strong>Structured indexes:</strong> <code>/llms.txt</code> summarizes product specifications and verified links in plain Markdown, while <code>/ai.json</code> exposes a versioned JSON manifest naming publisher identity (<code>BigEagle LLC</code>), capabilities, and canonical endpoints.</li>
+      <li><strong>Deterministic schema.org JSON-LD:</strong> Valid <code>@graph</code> blocks link <code>Organization</code>, <code>Person</code>, <code>WebSite</code>, <code>ItemList</code>, and article entities directly inside the document <code>&lt;head&gt;</code>.</li>
+      <li><strong>Zero-overhead static delivery:</strong> Hosting pre-built HTML, CSS, and optimized WebP assets directly on CDN edge infrastructure eliminates cold starts, lowers attack surface, and ensures predictable caching headers.</li>
+    </ul>
 
-  <div class="cta">
-    <p><strong>Looking for engineering leadership or mobile architecture work?</strong> Review projects and contact details on the portfolio.</p>
-    <a href="/">Back to Portfolio</a>
-  </div>
-</main>
+    <div class="cta">
+      <p><strong>Inspect the full herbarium cabinet.</strong> Browse all 18 cataloged builds, live previews, and field notes.</p>
+      <a href="/">Back to Field Notebook</a>
+    </div>
+  </main>
 
-<footer>
-  <p>&copy; 2026 BigEagle LLC (<a href="https://www.micah-bigeagle.com">www.micah-bigeagle.com</a>) &middot; <a href="/">Home</a> &middot; <a href="/compare/">Compare</a> &middot; <a href="/Mica-BigEagle-Resume.pdf">Resume</a></p>
-</footer>
+  <footer>
+    <p>&copy; 2026 BigEagle LLC (<a href="https://www.micah-bigeagle.com/">www.micah-bigeagle.com</a>) &middot; <a href="/">Home</a> &middot; <a href="/compare/">Compare</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; <a href="/ai.json">ai.json</a> &middot; <a href="/Mica-BigEagle-Resume.pdf">Resume</a></p>
+  </footer>
+</div>
 </body>
 </html>
