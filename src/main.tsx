@@ -6,6 +6,10 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "./styles.css";
 import { App } from "./App";
+import { VariantB_AI } from "./VariantB_AI";
+import { VariantC_Scale } from "./VariantC_Scale";
+import { VariantSwitcher } from "./VariantSwitcher";
+import { initAbTelemetry, resolveAbVariant } from "./abTelemetry";
 import privacyPolicy from "./meetmica-privacy.html?raw";
 import splitViewPrivacy from "./split-view-tools-privacy.html?raw";
 import manyTimersPrivacy from "./many-timers-privacy.html?raw";
@@ -41,15 +45,57 @@ if (page) {
   document.write(page);
   document.close();
 } else {
-  if (location.pathname === "/" && !document.querySelector('link[rel="canonical"]')) {
+  const variant = resolveAbVariant(location.pathname, location.search);
+
+  const ensureMeta = (name: string, content: string) => {
+    let el = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
+    if (!el) {
+      el = document.createElement("meta");
+      el.name = name;
+      document.head.appendChild(el);
+    }
+    el.content = content;
+  };
+
+  if (!document.querySelector('link[rel="canonical"]')) {
     const canonical = document.createElement("link");
     canonical.rel = "canonical";
     canonical.href = "https://www.micah-bigeagle.com/";
     document.head.appendChild(canonical);
   }
+
+  if (variant === "ai") {
+    document.title = "Mica BigEagle | AI Developer Tooling & Full-Stack Engineer";
+    ensureMeta(
+      "description",
+      "Software engineer building internal AI platforms and full-stack tools that save engineering teams hours every day. Optum AI skills platform (10+ teams, 100+ skills), 100% AI-assisted test coverage, and BigEagle LLC.",
+    );
+    ensureMeta("theme-color", "#0d1317");
+    ensureMeta("robots", "noindex, follow");
+  } else if (variant === "work") {
+    document.title = "Mica BigEagle | Mobile & Full-Stack Consumer Scale";
+    ensureMeta(
+      "description",
+      "Mobile and full-stack builder shipping consumer apps for 300,000+ monthly users at 99.98% crash-free. React Native, Bitrise CI under 20 minutes, DepthDrop, and 36 live browser games.",
+    );
+    ensureMeta("theme-color", "#ffffff");
+    ensureMeta("robots", "noindex, follow");
+  } else {
+    initAbTelemetry("control");
+  }
+
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
-      <App />
+      {variant === "ai" ? (
+        <VariantB_AI />
+      ) : variant === "work" ? (
+        <VariantC_Scale />
+      ) : (
+        <>
+          <App />
+          <VariantSwitcher current="control" />
+        </>
+      )}
     </StrictMode>,
   );
 }

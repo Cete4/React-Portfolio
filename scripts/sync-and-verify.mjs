@@ -20,6 +20,8 @@ const requiredBuildFiles = [
   "sitemap.xml",
   "favicon.ico",
   "Mica-BigEagle-Resume.pdf",
+  "Mica-BigEagle-Resume-AI.pdf",
+  "Mica-BigEagle-Resume-Scale.pdf",
   "Micah-BigEagle-Resume.pdf",
   "guides/index.html",
   "compare/index.html",
@@ -114,10 +116,14 @@ if (specIds.length !== 18) {
   fail(`Expected 18 SPEC IDs in src/data.ts, found ${specIds.length}`);
 }
 
-// Verify every /assets/... reference in src/data.ts and src/App.tsx exists in build/
+// Verify every /assets/... reference across portfolio source files exists in build/
 const appTsx = readUtf8("src/App.tsx");
 const stylesCss = readUtf8("src/styles.css");
-const combinedSrc = `${dataTs}\n${appTsx}\n${stylesCss}`;
+const variantBTsx = readUtf8("src/VariantB_AI.tsx");
+const variantBCss = readUtf8("src/variant-b.css");
+const variantCTsx = readUtf8("src/VariantC_Scale.tsx");
+const variantCCss = readUtf8("src/variant-c.css");
+const combinedSrc = `${dataTs}\n${appTsx}\n${stylesCss}\n${variantBTsx}\n${variantBCss}\n${variantCTsx}\n${variantCCss}`;
 const assetRefs = [...new Set([...combinedSrc.matchAll(/\/assets\/[A-Za-z0-9/_.-]+\.(?:webp|png|jpg|svg)/g)].map((m) => m[0]))];
 for (const ref of assetRefs) {
   const buildPath = path.join(BUILD, ref.replace(/^\//, ""));
@@ -155,6 +161,12 @@ const lintFiles = [
   "src/schematics.tsx",
   "src/styles.css",
   "src/main.tsx",
+  "src/abTelemetry.ts",
+  "src/VariantSwitcher.tsx",
+  "src/VariantB_AI.tsx",
+  "src/variant-b.css",
+  "src/VariantC_Scale.tsx",
+  "src/variant-c.css",
   "index.html",
   "public/llms.txt",
   "public/ai.json",
