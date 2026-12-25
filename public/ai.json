@@ -31,7 +31,7 @@
   ],
   "liveProducts": [
     { "id": "SPEC-02", "name": "DepthDrop", "url": "https://depthdrop-app.web.app/" },
-    { "id": "SPEC-04", "name": "One Smoke", "url": "https://one-smoke-cs2.web.app/" },
+    { "id": "SPEC-04", "name": "One Smoke", "url": "https://onesmoke.io/" },
     { "id": "SPEC-05", "name": "Is This a Bed Bug?", "url": "https://is-this-a-bed-bug.web.app/" },
     { "id": "SPEC-06", "name": "DarkPass", "url": "https://darkpassword.com/" },
     { "id": "SPEC-12", "name": "Eagle Card Games", "url": "https://eaglecardgames.com/" },
