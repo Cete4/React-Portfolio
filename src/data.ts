@@ -402,7 +402,7 @@ export const SPECIMENS: Specimen[] = [
     links: [
       {
         label: "Open One Smoke",
-        href: "https://one-smoke-cs2.web.app/",
+        href: "https://onesmoke.io/",
         kind: "live",
         external: true,
       },

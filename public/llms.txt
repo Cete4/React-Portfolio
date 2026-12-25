@@ -21,7 +21,7 @@
 - Optum AI Skills Platform (internal, 2026): Cross-team AI skills registry adopted by 10+ teams with 100+ reusable skills
 - DepthDrop (https://depthdrop-app.web.app/): Offline 3D lake bathymetry across 7 MN/WI/MI DNR lakes with Three.js WebGL, sonar cross-section, Kalman GPS, and Wear OS tile; live 3D demo at https://depthdrop-app.web.app/app/?demo=1
 - Nexus (private architecture showcase): Personal OS built with Next.js 16, TypeScript, Auth.js v5, d3, and version-controlled Markdown workflows
-- One Smoke (https://one-smoke-cs2.web.app/): Zero-GPU CS2 smoke lineups covering 52 filmed essential throws across 7 active maps, 3D stand/walk-up stills, 4x aim loupes, offline SW, and zero tracking
+- One Smoke (https://onesmoke.io/): Zero-GPU CS2 smoke lineups covering 52 filmed essential throws across 7 active maps, 3D stand/walk-up stills, 4x aim loupes, offline SW, and zero tracking
 - Is This a Bed Bug? (https://is-this-a-bed-bug.web.app/): Client-resized Claude vision insect triage via AWS Lambda + DynamoDB hard spending cap ($45 total / 60 per day), zero photo retention
 - DarkPass (https://darkpassword.com/): Client-side Web Crypto password, passphrase, and PIN generator using the EFF large wordlist with zero dependencies (source: https://github.com/Cete4/darkpass)
 - Eagle Card Games (https://eaglecardgames.com/): 36 live browser card and puzzle games from one Expo + React Native codebase, solver-verified daily deals, accessibility modes, and Android build
