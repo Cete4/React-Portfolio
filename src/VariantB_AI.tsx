@@ -10,12 +10,7 @@ import {
   type SpecimenCategory,
 } from "./data";
 import { SpecimenSchematic } from "./schematics";
-import {
-  initAbTelemetry,
-  trackCtaClick,
-  trackResumeDownload,
-  trackSpecimenOpen,
-} from "./abTelemetry";
+import { ctaSlug, initAbTelemetry, startPageTracking, trackSpecimenOpen } from "./abTelemetry";
 import { VariantSwitcher } from "./VariantSwitcher";
 import "./variant-b.css";
 
@@ -63,7 +58,10 @@ export function VariantB_AI() {
     document.body.classList.remove("variant-c");
     document.body.classList.add("variant-b");
     initAbTelemetry("ai");
+    // Clicks on [data-cta] elements, section views and scroll depth (README, "Visitor tracking").
+    const stopPageTracking = startPageTracking("ai");
     return () => {
+      stopPageTracking();
       document.body.classList.remove("variant-b");
       if (toastTimer.current) window.clearTimeout(toastTimer.current);
     };
@@ -98,7 +96,6 @@ export function VariantB_AI() {
   }, [active, closeItem]);
 
   const copyEmail = useCallback(async () => {
-    trackCtaClick("ai", "email");
     try {
       await navigator.clipboard.writeText(LINKS.email);
       showToast("Email copied to clipboard.");
@@ -134,18 +131,18 @@ export function VariantB_AI() {
     <div className="vb-root">
       <header className="vb-header">
         <div className="vb-header-inner">
-          <a href="/ai" className="vb-brand">
+          <a href="/ai" className="vb-brand" data-cta="nav_brand">
             <span className="vb-brand-dot" aria-hidden="true" />
             <span>Mica BigEagle</span>
           </a>
           <nav className="vb-nav" aria-label="Primary navigation">
-            <a className="vb-nav-link" href="#systems">
+            <a className="vb-nav-link" href="#systems" data-cta="nav_systems">
               Systems
             </a>
-            <a className="vb-nav-link" href="#stack">
+            <a className="vb-nav-link" href="#stack" data-cta="nav_stack">
               Stack
             </a>
-            <a className="vb-nav-link" href="#experience">
+            <a className="vb-nav-link" href="#experience" data-cta="nav_experience">
               Experience
             </a>
             <a
@@ -153,10 +150,7 @@ export function VariantB_AI() {
               href={AI_RESUME_PDF}
               target="_blank"
               rel="noreferrer"
-              onClick={() => {
-                trackResumeDownload("ai", AI_RESUME_PDF);
-                trackCtaClick("ai", "resume");
-              }}
+              data-cta="resume_header"
             >
               Resume PDF ↗
             </a>
@@ -165,7 +159,7 @@ export function VariantB_AI() {
       </header>
 
       <main>
-        <section className="vb-hero">
+        <section id="hero" className="vb-hero">
           <div className="vb-container">
             <div className="vb-hero-grid">
               <div>
@@ -182,7 +176,12 @@ export function VariantB_AI() {
                   engineering teams hours every day.
                 </p>
                 <div className="vb-cta-row">
-                  <button type="button" className="vb-btn vb-btn-primary" onClick={copyEmail}>
+                  <button
+                    type="button"
+                    className="vb-btn vb-btn-primary"
+                    onClick={copyEmail}
+                    data-cta="email_hero"
+                  >
                     Copy Email
                   </button>
                   <a
@@ -190,10 +189,7 @@ export function VariantB_AI() {
                     href={AI_RESUME_PDF}
                     target="_blank"
                     rel="noreferrer"
-                    onClick={() => {
-                      trackResumeDownload("ai", AI_RESUME_PDF);
-                      trackCtaClick("ai", "resume");
-                    }}
+                    data-cta="resume_hero"
                   >
                     AI Tooling Resume PDF ↗
                   </a>
@@ -202,7 +198,7 @@ export function VariantB_AI() {
                     href={LINKS.github}
                     target="_blank"
                     rel="noreferrer"
-                    onClick={() => trackCtaClick("ai", "github")}
+                    data-cta="github_hero"
                   >
                     GitHub ↗
                   </a>
@@ -211,7 +207,7 @@ export function VariantB_AI() {
                     href={LINKS.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    onClick={() => trackCtaClick("ai", "linkedin")}
+                    data-cta="linkedin_hero"
                   >
                     LinkedIn ↗
                   </a>
@@ -361,13 +357,14 @@ export function VariantB_AI() {
                   aria-selected={category === cat}
                   className={`vb-filter-btn${category === cat ? " active" : ""}`}
                   onClick={() => setCategory(cat)}
+                  data-cta={`filter_${ctaSlug(cat)}`}
                 >
                   {cat}
                 </button>
               ))}
             </div>
 
-            <div className="vb-table">
+            <div id="index" className="vb-table">
               {filtered.map((item) => (
                 <button
                   key={item.id}
@@ -452,7 +449,7 @@ export function VariantB_AI() {
               ))}
             </div>
 
-            <div className="vb-edu-grid">
+            <div id="education" className="vb-edu-grid">
               {EDUCATION.map((edu) => (
                 <div key={edu.program} className="vb-edu-card">
                   <div className="vb-edu-when">{edu.when}</div>
@@ -465,7 +462,7 @@ export function VariantB_AI() {
         </section>
       </main>
 
-      <footer className="vb-footer">
+      <footer id="footer" className="vb-footer">
         <div className="vb-container vb-footer-inner">
           <span>Mica BigEagle · BigEagle LLC · Minnesota, USA</span>
           <div className="vb-footer-links">
@@ -473,19 +470,19 @@ export function VariantB_AI() {
               href={AI_RESUME_PDF}
               target="_blank"
               rel="noreferrer"
-              onClick={() => trackResumeDownload("ai", AI_RESUME_PDF)}
+              data-cta="resume_footer"
             >
               Resume PDF
             </a>
-            <a href={LINKS.guides}>Guides</a>
-            <a href={LINKS.compare}>Compare</a>
-            <a href={LINKS.llmsTxt}>llms.txt</a>
-            <a href={LINKS.aiJson}>ai.json</a>
+            <a href={LINKS.guides} data-cta="footer_guides">Guides</a>
+            <a href={LINKS.compare} data-cta="footer_compare">Compare</a>
+            <a href={LINKS.llmsTxt} data-cta="footer_llms">llms.txt</a>
+            <a href={LINKS.aiJson} data-cta="footer_ai_json">ai.json</a>
             <a
               href={LINKS.github}
               target="_blank"
               rel="noreferrer"
-              onClick={() => trackCtaClick("ai", "github")}
+              data-cta="github_footer"
             >
               GitHub
             </a>
@@ -493,12 +490,24 @@ export function VariantB_AI() {
               href={LINKS.linkedin}
               target="_blank"
               rel="noreferrer"
-              onClick={() => trackCtaClick("ai", "linkedin")}
+              data-cta="linkedin_footer"
             >
               LinkedIn
             </a>
           </div>
         </div>
+        <p className="vb-container vb-footer-note">
+          This site counts visits and clicks with Google Analytics.{" "}
+          <a
+            href={LINKS.analyticsNotice}
+            target="_blank"
+            rel="noreferrer"
+            data-cta="footer_ga_notice"
+          >
+            How Google uses this data
+          </a>
+          .
+        </p>
       </footer>
 
       {active && (
@@ -575,7 +584,7 @@ export function VariantB_AI() {
                       className={`vb-btn ${link.kind === "live" || link.kind === "demo" ? "vb-btn-primary" : "vb-btn-secondary"}`}
                       target={link.external ? "_blank" : undefined}
                       rel={link.external ? "noreferrer" : undefined}
-                      onClick={() => trackCtaClick("ai", `project_${active.key}_${link.kind}`)}
+                      data-cta={`project_${active.key}_${link.kind}`}
                     >
                       {link.label} {link.external ? "↗" : "→"}
                     </a>

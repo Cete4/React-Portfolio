@@ -736,6 +736,25 @@ body.variant-c ::selection {
   outline: none;
 }
 
+/* One small line on its own row of the footer: the site uses Google Analytics. */
+.vc-footer-note {
+  flex: 0 0 100%;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.vc-footer-note a {
+  color: var(--vc-ink-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.vc-footer-note a:hover,
+.vc-footer-note a:focus-visible {
+  color: var(--vc-accent);
+}
+
 /* Drawer */
 .vc-backdrop {
   position: fixed;

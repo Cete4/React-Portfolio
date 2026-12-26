@@ -1,0 +1,79 @@
+name: CI
+
+# Checks only: type check, build, the two check scripts, and a look at the built site in a real browser.
+# Nothing here deploys. AWS Amplify builds and publishes main by itself (amplify.yml).
+on:
+  pull_request:
+  push:
+    branches:
+      - "agent/**"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Type check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      # Node 20, the version amplify.yml builds the public site with.
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npm run build
+
+      - name: Site checks (files, routes, links, wording)
+        run: node scripts/sync-and-verify.mjs
+
+      - name: Visitor tracking checks
+        run: node scripts/telemetry-check.mjs
+
+  look:
+    name: Look in a real browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # Playwright is installed for this job only. It is not added to package.json.
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      # Serves build/ on this machine, takes the pictures and reads the tracking from window.dataLayer.
+      # Requests to Google are answered inside the job and never leave it.
+      - name: Pictures and tracking in Chromium
+        run: node scripts/look.mjs
+
+      - name: Keep the pictures and results.json
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: portfolio-look
+          path: look-out/
+          if-no-files-found: error
+          retention-days: 14
