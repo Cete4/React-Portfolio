@@ -5,7 +5,7 @@ Personal site. Vite + React + TypeScript, deployed by AWS Amplify from `main` (b
 - `npm run dev`: local dev server
 - `npm run build`: typecheck and build
 - Content lives in `src/data.ts`; the resume PDF is `public/Mica-BigEagle-Resume.pdf` (generated from the Nexus dashboard, without phone number).
-- Pull requests and `agent/**` branches are checked by GitHub Actions (`.github/workflows/ci.yml`): type check, build, `scripts/sync-and-verify.mjs` and `scripts/telemetry-check.mjs`. Nothing there deploys.
+- Pull requests and `agent/**` branches are checked by GitHub Actions (`.github/workflows/ci.yml`): type check, build, `scripts/sync-and-verify.mjs` and `scripts/telemetry-check.mjs`, and a look at the built site in Chromium (`scripts/look.mjs`). Nothing there deploys.
 
 ## Visitor tracking
 
@@ -115,3 +115,5 @@ Reports can only split by a parameter once it is registered (Admin, Custom defin
 ### Checking it
 
 `node scripts/telemetry-check.mjs` (after `npm ci`) runs the tracking code against a stand-in for the browser and checks that the section ids, storage keys and event names in the pages, in `index.html` and in this file match `src/abTelemetry.ts`. It runs in GitHub Actions on every pull request.
+
+`node scripts/look.mjs` does the same in a real browser (Chromium, through Playwright, installed in the GitHub Actions job only). It serves the built site, scrolls and clicks on all three pages and reads `window.dataLayer`; requests to Google are answered inside the job, so nothing is sent. It also takes pictures of the three pages at widths 390, 960 and 1920 (full page, first screen, footer). The pictures and `results.json` are kept with the run as the artifact `portfolio-look`: `gh run download <run id> -n portfolio-look`.
