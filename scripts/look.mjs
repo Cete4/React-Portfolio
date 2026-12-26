@@ -10,7 +10,8 @@
 //   2. proves the visitor tracking by reading window.dataLayer after real scrolling and clicking.
 //      Nothing is sent to Google: requests to googletagmanager.com and google-analytics.com, like every
 //      other address outside this site, are answered here with an empty reply and never leave the machine;
-//   3. writes look-out/results.json next to the pictures and exits with 1 when a check failed.
+//   3. proves that the app, extension and privacy pages load no Google Analytics and send nothing;
+//   4. writes look-out/results.json next to the pictures and exits with 1 when a check failed.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -301,6 +302,76 @@ async function ownerPass(browser) {
   await context.close();
 }
 
+// ---------- 3. the pages that are not counted ----------
+
+async function notCountedPass(browser) {
+  const main = fs.readFileSync(path.join(ROOT, "src", "main.tsx"), "utf8");
+  const block = main.match(/const standalone[^{]*\{([\s\S]*?)\n\};/)?.[1] ?? "";
+  const pages = [...block.matchAll(/^\s*"(\/[^"]+)":/gm)].map((match) => match[1]);
+  check("not counted: the standalone pages were found in src/main.tsx", pages.length >= 9, pages);
+
+  // One context for all: a visitor who was counted on the home page goes on to these pages.
+  const context = await newContext(browser, { viewport: DESKTOP.viewport });
+  let outside = [];
+  context.on("request", (request) => {
+    if (!request.url().startsWith(BASE) && /^https?:/.test(request.url())) outside.push(request.url());
+  });
+  const gtagLoads = () => outside.filter((url) => url.startsWith("https://www.googletagmanager.com/gtag/js")).length;
+
+  const home = await open(context, "/ before the pages that are not counted", "/");
+  check("counted: the home page asks for gtag.js once", gtagLoads() === 1, outside);
+  outside = [];
+  await home.locator('[data-cta="footer_privacy_back_to_live"]').click();
+  await home.waitForURL(`${BASE}/back-to-live-privacy`);
+  await home.waitForLoadState("networkidle");
+  await home.waitForTimeout(1000);
+  check("not counted: nothing is asked for after the footer link to a privacy page", outside.length === 0, outside);
+  await home.close();
+
+  for (const address of [...pages, "/back-to-live/", "/back-to-live?r=test-1&v=ai"]) {
+    console.log(`not counted: ${address}`);
+    outside = [];
+    const page = await open(context, address, address);
+    await scrollThrough(page, { pause: 150, share: 0.75 });
+    await page.mouse.click(5, 5);
+    await page.waitForTimeout(1500);
+    const seen = await page.evaluate(() => ({
+      heading: document.querySelector("h1")?.textContent?.trim() ?? "",
+      portfolio: Boolean(document.getElementById("root")),
+      gtag: typeof window.gtag,
+      layer: (window.dataLayer ?? []).length,
+      state: "__AB_STATE__" in window,
+      scripts: [...document.scripts].map((el) => el.src).filter(Boolean),
+    }));
+    seen.disabled = await gaDisabled(page);
+    seen.outside = [...outside];
+    results.tracking[`not counted ${address}`] = seen;
+    check(`${address}: the page itself is shown`, seen.heading !== "" && !seen.portfolio, seen);
+    check(`${address}: no request leaves the site`, outside.length === 0, outside);
+    check(
+      `${address}: Google Analytics is not there and nothing is recorded`,
+      seen.gtag === "undefined" && seen.layer === 0 && !seen.state && seen.disabled === true,
+      seen,
+    );
+    await page.close();
+  }
+
+  // And the same visitor is counted again on the pages that do count.
+  for (const site of SITES) {
+    outside = [];
+    const page = await open(context, `${site.path} after the pages that are not counted`, site.path);
+    await page.waitForTimeout(1500);
+    const { events, config } = await readLayer(page);
+    check(
+      `${site.path}: still counted after a visit to those pages`,
+      gtagLoads() === 1 && config.length === 1 && config[0].length === 1 && events.some((event) => event.name === "ab_variant_view"),
+      { outside, config, events: events.map((event) => event.name) },
+    );
+    await page.close();
+  }
+  await context.close();
+}
+
 // ---------- 1. the pictures ----------
 
 async function picturePass(browser, site, size) {
@@ -449,6 +520,7 @@ try {
   for (const site of SITES) await trackingPass(browser, site, PHONE);
   await refPass(browser);
   await ownerPass(browser);
+  await notCountedPass(browser);
   for (const site of SITES) {
     for (const size of WIDTHS) await picturePass(browser, site, size);
   }

@@ -11,9 +11,13 @@ Personal site. Vite + React + TypeScript, deployed by AWS Amplify from `main` (b
 
 The site is part of a resume test with three pages: the control page at `/`, the AI page at `/ai` and the Scale page at `/work`. Each resume PDF links to its own page.
 
-Google Analytics 4 (`G-B6KTLNTBQH`) is loaded in `index.html`. On top of what Google Analytics collects by itself (page views and the like), `src/abTelemetry.ts` sends the events below from the three pages. There is no other tracker, no cookie of our own and no personal data in any event. Google Analytics sets its own cookies.
+Google Analytics 4 (`G-B6KTLNTBQH`) is loaded by the inline script in `index.html`, except on the pages under "Pages that are not counted". On top of what Google Analytics collects by itself (page views and the like), `src/abTelemetry.ts` sends the events below from the three pages. There is no other tracker, no cookie of our own and no personal data in any event. Google Analytics sets its own cookies.
 
 The footer of each of the three pages tells visitors: "This site counts visits and clicks with Google Analytics.", with a link to Google's page on how it uses that data. Keep that line when a footer is reworked.
+
+### Pages that are not counted
+
+The app, extension and privacy pages (the `standalone` list in `src/main.tsx`) promise privacy, so a visit to them is not counted: the inline script in `index.html` stops before it loads Google Analytics, and `src/abTelemetry.ts` is never started there. Their addresses stand in `notCounted` in `index.html`; a new standalone page goes into both lists. Both check scripts fail when one of these pages loads or sends anything.
 
 ### Events
 
@@ -97,7 +101,7 @@ The code means nothing by itself. Which application it stands for is written dow
 
 ### Keeping our own visits out
 
-- Open any of the three pages, or any other page served by `index.html`, once with `?owner=1`: that browser sends nothing from then on, neither these events nor Google Analytics' own. The flag is kept in `localStorage`, so it has to be set once in every browser and profile used, and again after site data is cleared. `?owner=0` removes it.
+- Open any page served by `index.html` once with `?owner=1`: that browser sends nothing from then on, neither these events nor Google Analytics' own. The flag is kept in `localStorage`, so it has to be set once in every browser and profile used, and again after site data is cleared. `?owner=0` removes it.
 - `?preview=1` shows the switcher between the three pages. Events are still sent, and `ab_variant_view` says `preview: true`.
 
 ### Custom dimensions in Google Analytics
@@ -109,7 +113,7 @@ Reports can only split by a parameter once it is registered (Admin, Custom defin
 - A resume link opened with the right-click menu ("Open link in new tab", "Save link as").
 - A PDF opened by its own address, for example from a search result or a forwarded link: no script runs in a PDF.
 - Visitors whose browser blocks Google Analytics or has JavaScript turned off.
-- `/guides/` and `/compare/`: they are plain pages without Google Analytics.
+- `/guides/` and `/compare/`: they are plain pages without Google Analytics. The app, extension and privacy pages are left out on purpose.
 - What a visitor types into the project search box. It is not sent on purpose.
 
 ### Checking it

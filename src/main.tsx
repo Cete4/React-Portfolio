@@ -28,6 +28,7 @@ import lifeNexusPrivacy from "./lifenexus-privacy.html?raw";
 // /back-to-live: the Back to Live Chrome extension's homepage and support page (#support); /back-to-live-privacy: its privacy policy.
 // /studio-dark-privacy: the Studio Dark Chrome extension's privacy policy (dark mode for TikTok Studio).
 // /lifenexus: the home page of LifeNexus, the owner's private dashboard; /lifenexus-privacy: its privacy policy.
+// None of these pages is counted by Google Analytics. A page added here is added to "notCounted" in index.html too.
 const standalone: Record<string, string> = {
   "/meetmica-privacy": privacyPolicy,
   "/split-view-tools-privacy": splitViewPrivacy,
@@ -68,7 +69,7 @@ if (page) {
     document.title = "Mica BigEagle | AI Developer Tooling & Full-Stack Engineer";
     ensureMeta(
       "description",
-      "Software engineer building internal AI platforms and full-stack tools that save engineering teams hours every day. Optum AI skills platform (10+ teams, 100+ skills), 100% AI-assisted test coverage, and BigEagle LLC.",
+      "Software engineer building internal AI platforms and full-stack tools that save engineering teams hours every day. Optum AI skills platform (10+ teams, 100+ skills), and 100% AI-assisted test coverage.",
     );
     ensureMeta("theme-color", "#0d1317");
     ensureMeta("robots", "noindex, follow");

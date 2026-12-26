@@ -539,10 +539,23 @@ const html = read("index.html");
 const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .map((match) => match[1])
   .find((text) => text.includes('gtag("config"'));
+const GTAG_SRC = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
 check("index.html: the script that configures Google Analytics is there", Boolean(inline));
 if (inline) {
-  const runInline = (search, local = makeStorage(), session = makeStorage()) => {
-    const sandbox = { location: { search }, localStorage: local, sessionStorage: session, URLSearchParams, Date };
+  const runInline = (search, local = makeStorage(), session = makeStorage(), pathname = "/") => {
+    const scripts = [];
+    const document = {
+      createElement: (tag) => ({ tag }),
+      head: { appendChild: (el) => scripts.push(el) },
+    };
+    const sandbox = {
+      location: { search, pathname },
+      localStorage: local,
+      sessionStorage: session,
+      document,
+      URLSearchParams,
+      Date,
+    };
     sandbox.window = sandbox;
     vm.runInNewContext(inline, sandbox);
     const calls = (sandbox.dataLayer ?? []).map((args) => Array.from(args));
@@ -550,6 +563,9 @@ if (inline) {
       config: calls.filter((call) => call[0] === "config").map((call) => call.slice(1)),
       first: calls[0]?.[0],
       disabled: sandbox[`ga-disable-${GA_ID}`] === true,
+      loaded: scripts.map((el) => el.src),
+      calls: calls.length,
+      hasGtag: "gtag" in sandbox,
     };
   };
 
@@ -583,6 +599,42 @@ if (inline) {
     true,
     [[GA_ID, { ref: "k7m2" }]],
   ]);
+
+  // The app, extension and privacy pages promise that nobody is counted: nothing of Google Analytics runs there.
+  const standaloneBlock = read("src/main.tsx").match(/const standalone[^{]*\{([\s\S]*?)\n\};/)?.[1] ?? "";
+  const standalone = [...standaloneBlock.matchAll(/^\s*"(\/[^"]+)":/gm)].map((match) => match[1]);
+  const listBlock = inline.match(/var notCounted = \[([\s\S]*?)\];/)?.[1] ?? "";
+  const notCounted = [...listBlock.matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+  check("src/main.tsx: its standalone pages can be read", standalone.length >= 9, `found ${standalone.length}`);
+  same("index.html: notCounted lists exactly the standalone pages of src/main.tsx", [...notCounted].sort(), [...standalone].sort());
+  for (const page of standalone) {
+    for (const [pathname, search] of [[page, ""], [`${page}/`, ""], [page, "?r=k7m2&v=ai"], [page, "?owner=0"]]) {
+      run = runInline(search, makeStorage(), makeStorage(), pathname);
+      same(
+        `index.html: ${pathname}${search} loads and sends nothing`,
+        [run.loaded, run.calls, run.hasGtag, run.disabled],
+        [[], 0, false, true],
+      );
+    }
+  }
+  const ownerThere = makeStorage();
+  runInline("?owner=1", ownerThere, makeStorage(), "/back-to-live");
+  same("index.html: ?owner=1 is still remembered on a page that is not counted", ownerThere.getItem("ab_owner"), "1");
+  for (const pathname of ["/", "/ai", "/work", "/work/", "/back-to-live-2"]) {
+    run = runInline("", makeStorage(), makeStorage(), pathname);
+    same(
+      `index.html: ${pathname} is still counted`,
+      [run.loaded, run.config, run.disabled],
+      [[GTAG_SRC], [[GA_ID]], false],
+    );
+  }
+  check(
+    "index.html: no script tag loads Google Analytics by itself",
+    !/<script[^>]*\bsrc=[^>]*(?:googletagmanager|google-analytics)/i.test(html),
+  );
+  for (const file of fs.readdirSync(path.join(ROOT, "src")).filter((name) => name.endsWith(".html"))) {
+    check(`src/${file}: has no script`, !/<script\b|googletagmanager|google-analytics\.com/i.test(read(`src/${file}`)));
+  }
 
   for (const shared of ['"ab_owner"', '"ab_ref"', "/^[A-Za-z0-9-]{1,16}$/", GA_ID]) {
     check(
