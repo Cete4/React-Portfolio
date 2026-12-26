@@ -1021,7 +1021,7 @@ function Apparatus() {
         <h2>Engineering Apparatus</h2>
         <p>
           The languages, runtimes, and bench instruments behind five years of
-          production mobile work and BigEagle LLC tools.
+          production mobile work and independent tools.
         </p>
       </header>
 
@@ -1077,11 +1077,11 @@ function ContactBench({ onCopyEmail }: { onCopyEmail: () => Promise<boolean> }) 
           decoding="async"
         />
 
-        <span className="mono sec-num">DIRECT LINE · BIGEAGLE LLC</span>
+        <span className="mono sec-num">DIRECT LINE · MINNESOTA</span>
         <h2>Pull up a chair at the bench.</h2>
         <p className="contact-lead">
           Open to remote software, mobile, and full-stack engineering roles (full
-          time or contract), plus focused product builds with BigEagle LLC.
+          time or contract), plus focused independent product builds.
         </p>
 
         <div className="contact-ctas">
@@ -1133,7 +1133,7 @@ function Footer() {
   return (
     <footer className="sheet-footer" id="footer">
       <div className="footer-main">
-        <span>© 2026 Mica BigEagle · BigEagle LLC · Minnesota</span>
+        <span>© 2026 Mica BigEagle · Minnesota</span>
         <nav className="footer-links mono" aria-label="Documentation links">
           <a href={LINKS.guides} data-cta="footer_guides">Guides</a>
           <a href={LINKS.compare} data-cta="footer_compare">Compare</a>

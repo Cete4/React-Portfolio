@@ -155,6 +155,12 @@ const forbiddenPatterns = [
   /chromewebstore\.google\.com\/detail\/[^"']*studio-dark/i,
 ];
 
+// The sites are published under Mica's own name (Mica, 2026-12-26): no company name on any page.
+forbiddenPatterns.push(/bigeagle\s+llc/i);
+for (const name of fs.readdirSync(path.join(ROOT, "src")).filter((file) => file.endsWith(".html"))) {
+  if (/bigeagle\s+llc/i.test(readUtf8(`src/${name}`))) fail(`Company name found in src/${name}`);
+}
+
 const lintFiles = [
   "src/App.tsx",
   "src/data.ts",
