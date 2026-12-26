@@ -10,12 +10,7 @@ import {
   type SpecimenCategory,
 } from "./data";
 import { SpecimenSchematic } from "./schematics";
-import {
-  initAbTelemetry,
-  trackCtaClick,
-  trackResumeDownload,
-  trackSpecimenOpen,
-} from "./abTelemetry";
+import { ctaSlug, initAbTelemetry, startPageTracking, trackSpecimenOpen } from "./abTelemetry";
 import { VariantSwitcher } from "./VariantSwitcher";
 import "./variant-c.css";
 
@@ -45,7 +40,10 @@ export function VariantC_Scale() {
     document.body.classList.remove("variant-b");
     document.body.classList.add("variant-c");
     initAbTelemetry("work");
+    // Clicks on [data-cta] elements, section views and scroll depth (README, "Visitor tracking").
+    const stopPageTracking = startPageTracking("work");
     return () => {
+      stopPageTracking();
       document.body.classList.remove("variant-c");
       if (toastTimer.current) window.clearTimeout(toastTimer.current);
     };
@@ -80,7 +78,6 @@ export function VariantC_Scale() {
   }, [active, closeItem]);
 
   const copyEmail = useCallback(async () => {
-    trackCtaClick("work", "email");
     try {
       await navigator.clipboard.writeText(LINKS.email);
       showToast("Email copied to clipboard.");
@@ -113,18 +110,18 @@ export function VariantC_Scale() {
     <div className="vc-root">
       <header className="vc-masthead">
         <div className="vc-masthead-inner">
-          <a href="/work" className="vc-brand">
+          <a href="/work" className="vc-brand" data-cta="nav_brand">
             <span className="vc-brand-name">Mica BigEagle</span>
             <span className="vc-brand-issue">NO. 03 / CONSUMER SCALE & SHIPPED WORK</span>
           </a>
           <nav className="vc-nav" aria-label="Primary navigation">
-            <a className="vc-nav-link" href="#gallery">
+            <a className="vc-nav-link" href="#gallery" data-cta="nav_gallery">
               Gallery
             </a>
-            <a className="vc-nav-link" href="#catalog">
+            <a className="vc-nav-link" href="#catalog" data-cta="nav_catalog">
               Index
             </a>
-            <a className="vc-nav-link" href="#career">
+            <a className="vc-nav-link" href="#career" data-cta="nav_career">
               Career
             </a>
             <a
@@ -132,10 +129,7 @@ export function VariantC_Scale() {
               href={SCALE_RESUME_PDF}
               target="_blank"
               rel="noreferrer"
-              onClick={() => {
-                trackResumeDownload("work", SCALE_RESUME_PDF);
-                trackCtaClick("work", "resume");
-              }}
+              data-cta="resume_header"
             >
               Resume PDF ↗
             </a>
@@ -145,7 +139,7 @@ export function VariantC_Scale() {
 
       <div className="vc-wrap">
         <main>
-          <section className="vc-hero-bento">
+          <section id="hero" className="vc-hero-bento">
             <div className="vc-hero-left">
               <div>
                 <div className="vc-eyebrow">
@@ -161,7 +155,12 @@ export function VariantC_Scale() {
                 </p>
               </div>
               <div className="vc-cta-row">
-                <button type="button" className="vc-btn vc-btn-primary" onClick={copyEmail}>
+                <button
+                  type="button"
+                  className="vc-btn vc-btn-primary"
+                  onClick={copyEmail}
+                  data-cta="email"
+                >
                   Copy Email
                 </button>
                 <a
@@ -169,10 +168,7 @@ export function VariantC_Scale() {
                   href={SCALE_RESUME_PDF}
                   target="_blank"
                   rel="noreferrer"
-                  onClick={() => {
-                    trackResumeDownload("work", SCALE_RESUME_PDF);
-                    trackCtaClick("work", "resume");
-                  }}
+                  data-cta="resume_hero"
                 >
                   Scale Resume PDF ↗
                 </a>
@@ -181,7 +177,7 @@ export function VariantC_Scale() {
                   href={LINKS.github}
                   target="_blank"
                   rel="noreferrer"
-                  onClick={() => trackCtaClick("work", "github")}
+                  data-cta="github"
                 >
                   GitHub ↗
                 </a>
@@ -190,7 +186,7 @@ export function VariantC_Scale() {
                   href={LINKS.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  onClick={() => trackCtaClick("work", "linkedin")}
+                  data-cta="linkedin"
                 >
                   LinkedIn ↗
                 </a>
@@ -288,6 +284,7 @@ export function VariantC_Scale() {
                   aria-selected={category === cat}
                   className={`vc-filter-btn${category === cat ? " active" : ""}`}
                   onClick={() => setCategory(cat)}
+                  data-cta={`filter_${ctaSlug(cat)}`}
                 >
                   {cat}
                 </button>
@@ -351,7 +348,7 @@ export function VariantC_Scale() {
           </section>
 
           {/* Education */}
-          <section>
+          <section id="education">
             <div className="vc-section-bar">
               <h2>04 / Education</h2>
               <span className="vc-section-code">Computer Science & Full-Stack Training</span>
@@ -368,7 +365,7 @@ export function VariantC_Scale() {
           </section>
 
           {/* Capabilities */}
-          <section>
+          <section id="capabilities">
             <div className="vc-section-bar">
               <h2>05 / Technical Capabilities</h2>
               <span className="vc-section-code">Production Stack & Tooling</span>
@@ -389,26 +386,26 @@ export function VariantC_Scale() {
           </section>
         </main>
 
-        <footer className="vc-footer">
+        <footer id="footer" className="vc-footer">
           <span>Mica BigEagle · BigEagle LLC · {LINKS.email}</span>
           <div className="vc-footer-links">
             <a
               href={SCALE_RESUME_PDF}
               target="_blank"
               rel="noreferrer"
-              onClick={() => trackResumeDownload("work", SCALE_RESUME_PDF)}
+              data-cta="resume_footer"
             >
               Resume PDF
             </a>
-            <a href={LINKS.guides}>Guides</a>
-            <a href={LINKS.compare}>Compare</a>
-            <a href={LINKS.llmsTxt}>llms.txt</a>
-            <a href={LINKS.aiJson}>ai.json</a>
+            <a href={LINKS.guides} data-cta="footer_guides">Guides</a>
+            <a href={LINKS.compare} data-cta="footer_compare">Compare</a>
+            <a href={LINKS.llmsTxt} data-cta="footer_llms">llms.txt</a>
+            <a href={LINKS.aiJson} data-cta="footer_ai_json">ai.json</a>
             <a
               href={LINKS.github}
               target="_blank"
               rel="noreferrer"
-              onClick={() => trackCtaClick("work", "github")}
+              data-cta="github"
             >
               GitHub
             </a>
@@ -416,7 +413,7 @@ export function VariantC_Scale() {
               href={LINKS.linkedin}
               target="_blank"
               rel="noreferrer"
-              onClick={() => trackCtaClick("work", "linkedin")}
+              data-cta="linkedin"
             >
               LinkedIn
             </a>
@@ -496,7 +493,7 @@ export function VariantC_Scale() {
                       className={`vc-btn ${link.kind === "live" || link.kind === "demo" ? "vc-btn-primary" : "vc-btn-outline"}`}
                       target={link.external ? "_blank" : undefined}
                       rel={link.external ? "noreferrer" : undefined}
-                      onClick={() => trackCtaClick("work", `project_${active.key}_${link.kind}`)}
+                      data-cta={`project_${active.key}_${link.kind}`}
                     >
                       {link.label} {link.external ? "↗" : "→"}
                     </a>

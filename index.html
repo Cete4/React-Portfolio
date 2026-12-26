@@ -24,7 +24,37 @@
     </script>
     <link rel="icon" href="/favicon.ico" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-B6KTLNTBQH"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-B6KTLNTBQH");</script>
+    <script>
+      // Runs before Google Analytics is configured (README.md, "Visitor tracking").
+      // ?owner=1 marks this browser as the owner's: it sends nothing until a page is opened with ?owner=0.
+      // ?r=<code> (letters, digits, dash, 16 characters at most) is kept for the tab's session and
+      // sent as "ref" with every event. The same keys and pattern are in src/abTelemetry.ts.
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      (function () {
+        var query = new URLSearchParams(location.search);
+        var owner = query.get("owner") === "1";
+        try {
+          if (query.get("owner") === "1") localStorage.setItem("ab_owner", "1");
+          if (query.get("owner") === "0") localStorage.removeItem("ab_owner");
+          owner = localStorage.getItem("ab_owner") === "1";
+        } catch (e) {}
+        if (owner) window["ga-disable-G-B6KTLNTBQH"] = true;
+
+        var pattern = /^[A-Za-z0-9-]{1,16}$/;
+        var code = query.get("r") || "";
+        var ref = pattern.test(code) ? code : "";
+        try {
+          if (ref) sessionStorage.setItem("ab_ref", ref);
+          else ref = sessionStorage.getItem("ab_ref") || "";
+        } catch (e) {}
+        if (!pattern.test(ref)) ref = "";
+
+        gtag("js", new Date());
+        if (ref) gtag("config", "G-B6KTLNTBQH", { ref: ref });
+        else gtag("config", "G-B6KTLNTBQH");
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -20,6 +20,7 @@ import {
   type SpecimenCategory,
 } from "./data";
 import { SpecimenSchematic } from "./schematics";
+import { ctaSlug, startPageTracking, trackSpecimenOpen } from "./abTelemetry";
 
 const isReducedMotion = () =>
   typeof window !== "undefined" &&
@@ -88,6 +89,8 @@ function useReveal() {
 
 export function App() {
   useReveal();
+  // Clicks on [data-cta] elements, section views and scroll depth (README, "Visitor tracking").
+  useEffect(() => startPageTracking("control"), []);
   const [activeSpecimen, setActiveSpecimen] = useState<Specimen | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
@@ -102,6 +105,13 @@ export function App() {
   const openSpecimen = useCallback((specimen: Specimen, trigger?: HTMLElement | null) => {
     lastTriggerRef.current = trigger ?? (document.activeElement as HTMLElement | null);
     setActiveSpecimen(specimen);
+    trackSpecimenOpen("control", specimen.id);
+  }, []);
+
+  // The drawer's previous and next buttons open another specimen in place.
+  const stepSpecimen = useCallback((specimen: Specimen) => {
+    setActiveSpecimen(specimen);
+    trackSpecimenOpen("control", specimen.id);
   }, []);
 
   const closeSpecimen = useCallback(() => {
@@ -159,7 +169,7 @@ export function App() {
         <SpecimenDrawer
           specimen={activeSpecimen}
           onClose={closeSpecimen}
-          onSelect={(s) => setActiveSpecimen(s)}
+          onSelect={stepSpecimen}
         />
       )}
 
@@ -212,15 +222,15 @@ function Nav() {
 
   return (
     <header className={`top-nav ${scrolled ? "scrolled" : ""}`}>
-      <a href="#top" className="brand" aria-label="Mica BigEagle home">
+      <a href="#top" className="brand" aria-label="Mica BigEagle home" data-cta="nav_brand">
         <span className="brand-monogram">MB</span>
         <span className="brand-sub mono">FIELD NOTEBOOK</span>
       </a>
       <nav className="nav-links" aria-label="Primary navigation">
-        <a href="#work">Field Log</a>
-        <a href="#projects">Specimens</a>
-        <a href="#skills">Apparatus</a>
-        <a href="#contact">Bench</a>
+        <a href="#work" data-cta="nav_work">Field Log</a>
+        <a href="#projects" data-cta="nav_projects">Specimens</a>
+        <a href="#skills" data-cta="nav_skills">Apparatus</a>
+        <a href="#contact" data-cta="nav_contact">Bench</a>
       </nav>
       <div className="nav-actions">
         <a
@@ -228,6 +238,7 @@ function Nav() {
           href={LINKS.resume}
           target="_blank"
           rel="noreferrer"
+          data-cta="resume_header"
         >
           Resume PDF
         </a>
@@ -269,7 +280,7 @@ function Hero() {
   };
 
   return (
-    <section className="hero">
+    <section className="hero" id="hero">
       <div className="hero-copy">
         <p className="eyebrow mono">
           <span className="live-dot" aria-hidden="true" />
@@ -292,10 +303,10 @@ function Hero() {
           and respects the person holding the screen.
         </p>
         <div className="hero-ctas">
-          <a className="btn btn-forest" href="#projects">
+          <a className="btn btn-forest" href="#projects" data-cta="hero_projects">
             Browse specimen cabinet <span aria-hidden="true">→</span>
           </a>
-          <a className="btn btn-paper" href={`mailto:${LINKS.email}`}>
+          <a className="btn btn-paper" href={`mailto:${LINKS.email}`} data-cta="email_hero">
             Email Mica
           </a>
           <div className="hero-socials">
@@ -305,6 +316,7 @@ function Hero() {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub profile"
+              data-cta="github_hero"
             >
               <GitHubIcon />
             </a>
@@ -314,6 +326,7 @@ function Hero() {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn profile"
+              data-cta="linkedin_hero"
             >
               <LinkedInIcon />
             </a>
@@ -344,6 +357,7 @@ function Hero() {
                 tabIndex={i === plateIdx ? 0 : -1}
                 className={`bench-tab ${i === plateIdx ? "active" : ""}`}
                 onClick={() => setPlateIdx(i)}
+                data-cta={`plate_${ctaSlug(p.tab)}`}
               >
                 {p.tab}
               </button>
@@ -371,6 +385,7 @@ function Hero() {
                 onClick={() =>
                   setPlateIdx((i) => (i - 1 + BENCH_PLATES.length) % BENCH_PLATES.length)
                 }
+                data-cta="plate_prev"
               >
                 ←
               </button>
@@ -378,12 +393,13 @@ function Hero() {
                 type="button"
                 aria-label="Next plate"
                 onClick={() => setPlateIdx((i) => (i + 1) % BENCH_PLATES.length)}
+                data-cta="plate_next"
               >
                 →
               </button>
             </div>
           </div>
-          <a className="bench-jump mono" href="#projects">
+          <a className="bench-jump mono" href="#projects" data-cta="hero_projects_plate">
             Open full specimen cabinet →
           </a>
         </div>
@@ -574,7 +590,7 @@ function FieldLog() {
         ))}
       </ol>
 
-      <div className="education-band" data-reveal>
+      <div className="education-band" id="education" data-reveal>
         <span className="mono edu-eyebrow">FIELD TRAINING & COURSEWORK</span>
         <div className="edu-grid">
           {EDUCATION.map((item) => (
@@ -655,6 +671,7 @@ function SpecimenCabinet({
               className={`filter-pill ${category === cat ? "active" : ""}`}
               aria-pressed={category === cat}
               onClick={() => setCategory(cat)}
+              data-cta={`filter_${ctaSlug(cat)}`}
             >
               <span>{cat}</span>
               <span className="pill-count mono">{counts[cat]}</span>
@@ -705,6 +722,7 @@ function SpecimenCabinet({
               setQuery("");
               setCategory("All");
             }}
+            data-cta="filter_reset"
           >
             Reset cabinet filters
           </button>
@@ -772,6 +790,7 @@ function SpecimenCabinet({
                       <a
                         className="btn-launch mono"
                         href={primaryLink.href}
+                        data-cta={`project_${specimen.key}_${primaryLink.kind}_card`}
                         {...(primaryLink.external
                           ? { target: "_blank", rel: "noreferrer" }
                           : {})}
@@ -800,6 +819,7 @@ function SpecimenCabinet({
           href={LINKS.github}
           target="_blank"
           rel="noreferrer"
+          data-cta="github_projects"
         >
           <GitHubIcon /> github.com/Cete4 ↗
         </a>
@@ -968,6 +988,7 @@ function SpecimenDrawer({
                     }`}
                     href={link.href}
                     {...(link.external ? { target: "_blank", rel: "noreferrer" } : {})}
+                    data-cta={`project_${specimen.key}_${link.kind}`}
                   >
                     {link.label} {link.external ? "↗" : "→"}
                   </a>
@@ -1064,10 +1085,10 @@ function ContactBench({ onCopyEmail }: { onCopyEmail: () => Promise<boolean> }) 
         </p>
 
         <div className="contact-ctas">
-          <a className="btn btn-forest" href={`mailto:${LINKS.email}`}>
+          <a className="btn btn-forest" href={`mailto:${LINKS.email}`} data-cta="email_contact">
             Email Mica <span aria-hidden="true">→</span>
           </a>
-          <button type="button" className="btn btn-paper" onClick={handleCopy}>
+          <button type="button" className="btn btn-paper" onClick={handleCopy} data-cta="email_copy">
             {copied ? `Copied: ${LINKS.email}` : "Copy email"}
           </button>
           <a
@@ -1075,6 +1096,7 @@ function ContactBench({ onCopyEmail }: { onCopyEmail: () => Promise<boolean> }) 
             href={LINKS.resume}
             target="_blank"
             rel="noreferrer"
+            data-cta="resume_contact"
           >
             Resume PDF
           </a>
@@ -1087,6 +1109,7 @@ function ContactBench({ onCopyEmail }: { onCopyEmail: () => Promise<boolean> }) 
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
+            data-cta="github_contact"
           >
             <GitHubIcon />
           </a>
@@ -1096,6 +1119,7 @@ function ContactBench({ onCopyEmail }: { onCopyEmail: () => Promise<boolean> }) 
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
+            data-cta="linkedin_contact"
           >
             <LinkedInIcon />
           </a>
@@ -1107,15 +1131,15 @@ function ContactBench({ onCopyEmail }: { onCopyEmail: () => Promise<boolean> }) 
 
 function Footer() {
   return (
-    <footer className="sheet-footer">
+    <footer className="sheet-footer" id="footer">
       <div className="footer-main">
         <span>© 2026 Mica BigEagle · BigEagle LLC · Minnesota</span>
         <nav className="footer-links mono" aria-label="Documentation links">
-          <a href={LINKS.guides}>Guides</a>
-          <a href={LINKS.compare}>Compare</a>
-          <a href={LINKS.llmsTxt}>llms.txt</a>
-          <a href={LINKS.aiJson}>ai.json</a>
-          <a href={LINKS.resume} target="_blank" rel="noreferrer">
+          <a href={LINKS.guides} data-cta="footer_guides">Guides</a>
+          <a href={LINKS.compare} data-cta="footer_compare">Compare</a>
+          <a href={LINKS.llmsTxt} data-cta="footer_llms">llms.txt</a>
+          <a href={LINKS.aiJson} data-cta="footer_ai_json">ai.json</a>
+          <a href={LINKS.resume} target="_blank" rel="noreferrer" data-cta="resume_footer">
             Resume
           </a>
         </nav>
@@ -1125,11 +1149,26 @@ function Footer() {
       </div>
       <p className="footer-colophon mono">
         Zero trackers on local tools. Privacy policies live at{" "}
-        <a href="/meetmica-privacy">/meetmica-privacy</a>,{" "}
-        <a href="/split-view-tools-privacy">/split-view-tools-privacy</a>,{" "}
-        <a href="/many-timers-privacy">/many-timers-privacy</a>,{" "}
-        <a href="/back-to-live-privacy">/back-to-live-privacy</a>, and{" "}
-        <a href="/studio-dark-privacy">/studio-dark-privacy</a>.
+        <a href="/meetmica-privacy" data-cta="footer_privacy_meetmica">
+          /meetmica-privacy
+        </a>
+        ,{" "}
+        <a href="/split-view-tools-privacy" data-cta="footer_privacy_split_view_tools">
+          /split-view-tools-privacy
+        </a>
+        ,{" "}
+        <a href="/many-timers-privacy" data-cta="footer_privacy_many_timers">
+          /many-timers-privacy
+        </a>
+        ,{" "}
+        <a href="/back-to-live-privacy" data-cta="footer_privacy_back_to_live">
+          /back-to-live-privacy
+        </a>
+        , and{" "}
+        <a href="/studio-dark-privacy" data-cta="footer_privacy_studio_dark">
+          /studio-dark-privacy
+        </a>
+        .
       </p>
       <p className="footer-colophon mono">
         Archival plates: public-domain 19th-century botanical illustrations
