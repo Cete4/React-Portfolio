@@ -13,6 +13,8 @@ The site is part of a resume test with three pages: the control page at `/`, the
 
 Google Analytics 4 (`G-B6KTLNTBQH`) is loaded in `index.html`. On top of what Google Analytics collects by itself (page views and the like), `src/abTelemetry.ts` sends the events below from the three pages. There is no other tracker, no cookie of our own and no personal data in any event. Google Analytics sets its own cookies.
 
+The footer of each of the three pages tells visitors: "This site counts visits and clicks with Google Analytics.", with a link to Google's page on how it uses that data. Keep that line when a footer is reworked.
+
 ### Events
 
 | Event | Sent when | Parameters |
@@ -51,12 +53,12 @@ A link or button is tracked when it carries a `data-cta="<name>"` attribute. One
 | `resume_hero` | (none) | Resume PDF button under the headline |
 | `resume_contact` | Resume PDF button in the contact section | (none) |
 | `resume_footer` | Resume in the footer | Resume PDF in the footer |
-| `email_hero`, `email_contact` | "Email Mica" under the headline and in the contact section | (none) |
-| `email_copy` | "Copy email" in the contact section | (none) |
-| `email` | (none) | "Copy Email" under the headline |
-| `github_hero`, `github_projects`, `github_contact` | GitHub under the headline, under the project cards and in the contact section | (none) |
-| `linkedin_hero`, `linkedin_contact` | LinkedIn under the headline and in the contact section | (none) |
-| `github`, `linkedin` | (none) | GitHub and LinkedIn, under the headline and in the footer (one name for both places) |
+| `email_hero` | "Email Mica" under the headline (opens the mail program) | "Copy Email" under the headline (copies the address) |
+| `email_contact`, `email_copy` | "Email Mica" and "Copy email" in the contact section | (none) |
+| `github_hero`, `linkedin_hero` | GitHub and LinkedIn under the headline | GitHub and LinkedIn under the headline |
+| `github_projects` | GitHub under the project cards | (none) |
+| `github_contact`, `linkedin_contact` | GitHub and LinkedIn in the contact section | (none) |
+| `github_footer`, `linkedin_footer` | (none) | GitHub and LinkedIn in the footer |
 | `nav_brand` | The MB mark in the top bar | The name in the top bar |
 | `nav_<section>` | `nav_work`, `nav_projects`, `nav_skills`, `nav_contact` | `/ai`: `nav_systems`, `nav_stack`, `nav_experience`. `/work`: `nav_gallery`, `nav_catalog`, `nav_career` |
 | `hero_projects`, `hero_projects_plate` | "Browse specimen cabinet" and "Open full specimen cabinet" under the headline | (none) |
@@ -65,9 +67,12 @@ A link or button is tracked when it carries a `data-cta="<name>"` attribute. One
 | `project_<key>_<kind>` | A link inside a project's notes. `<key>` is the project's `key` in `src/data.ts`, `<kind>` is `live`, `demo`, `repo`, `store`, `page` or `legal`. | The same |
 | `project_<key>_<kind>_card` | The launch link on a project card | (none) |
 | `footer_guides`, `footer_compare`, `footer_llms`, `footer_ai_json` | The four documentation links in the footer | The same |
+| `footer_ga_notice` | "How Google uses this data", the link in the footer line about Google Analytics | The same |
 | `footer_privacy_<app>` | The five privacy policy links in the footer: `footer_privacy_meetmica`, `footer_privacy_split_view_tools`, `footer_privacy_many_timers`, `footer_privacy_back_to_live`, `footer_privacy_studio_dark` | (none) |
 
-The names `email`, `github`, `linkedin` and `project_<key>_<kind>` on `/ai` and `/work` are the ones in use since those pages went live. Until 2026-12-26 the resume buttons in the top bar and under the headline of `/ai` and `/work` both sent `cta` = `resume`, their footer resume link sent `ab_resume_download` only, and `ab_resume_download` had no `cta`.
+The three pages name a button by where it sits, so they can be compared button for button: a name that appears in both columns is the same button on every page.
+
+Before 2026-12-26, `/ai` and `/work` used bare names: `email`, `github` and `linkedin` (one name for the button under the headline and the one in the footer) and `resume` (top bar and headline alike). Their footer resume link sent `ab_resume_download` only, and `ab_resume_download` had no `cta`. `project_<key>_<kind>` is unchanged since those pages went live.
 
 ### Sections (`section`)
 

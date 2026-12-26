@@ -598,6 +598,20 @@ if (inline) {
   const pages = { control: "src/App.tsx", ai: "src/VariantB_AI.tsx", work: "src/VariantC_Scale.tsx" };
   const readme = read("README.md");
   const inReadme = (name) => readme.includes(`\`${name}\``);
+  const staticNames = {};
+  const SHARED_BUTTONS = [
+    "nav_brand",
+    "resume_header",
+    "resume_footer",
+    "email_hero",
+    "github_hero",
+    "linkedin_hero",
+    "footer_guides",
+    "footer_compare",
+    "footer_llms",
+    "footer_ai_json",
+    "footer_ga_notice",
+  ];
 
   for (const [variant, file] of Object.entries(pages)) {
     const text = read(file);
@@ -611,10 +625,50 @@ if (inline) {
     for (const [tag] of resumeLinks) {
       check(`${file}: every resume link is tracked`, /data-cta="resume_[a-z]+"/.test(tag), tag);
     }
-    for (const [, name] of text.matchAll(/data-cta="([^"]+)"/g)) {
+    const names = [...text.matchAll(/data-cta="([^"]+)"/g)].map((match) => match[1]);
+    for (const name of names) {
       check(`README.md: lists the button name "${name}" used in ${file}`, inReadme(name));
     }
+    // A button is named by where it sits. The bare names were in use on /ai and /work before 2026-12-26.
+    for (const bare of ["email", "github", "linkedin", "resume"]) {
+      check(`${file}: no button uses the bare name "${bare}"`, !names.includes(bare));
+    }
+    // The buttons every page has carry the same name on every page.
+    for (const name of SHARED_BUTTONS) {
+      check(`${file}: has the button "${name}"`, names.includes(name));
+    }
+    staticNames[variant] = new Set(names);
+
+    // The footer says that the site uses Google Analytics, and links to Google's page about it.
+    const notice = text.match(
+      /This site counts visits and clicks with Google Analytics\.\{" "\}\s*<a\b([^>]*)>\s*How Google uses this data\s*<\/a>/,
+    );
+    check(`${file}: its footer says that the site uses Google Analytics`, Boolean(notice));
+    if (notice) {
+      const attributes = notice[1];
+      check(
+        `${file}: the Google Analytics line links to Google's page, tracked as footer_ga_notice`,
+        attributes.includes("href={LINKS.analyticsNotice}") &&
+          attributes.includes('rel="noreferrer"') &&
+          attributes.includes('data-cta="footer_ga_notice"'),
+        attributes.replace(/\s+/g, " ").trim(),
+      );
+      check(
+        `${file}: the Google Analytics line is inside the footer`,
+        text.indexOf('id="footer"') !== -1 && text.indexOf('id="footer"') < notice.index,
+      );
+    }
   }
+  const apartFromNav = (set) => [...set].filter((name) => !name.startsWith("nav_")).sort();
+  same(
+    "/ai and /work: the same button names, apart from the navigation",
+    apartFromNav(staticNames.ai),
+    apartFromNav(staticNames.work),
+  );
+  check(
+    "src/data.ts: the address of Google's page",
+    read("src/data.ts").includes('analyticsNotice: "https://policies.google.com/technologies/partner-sites"'),
+  );
 
   const eventNames = [...telemetrySource.matchAll(/sendEvent\("([a-z0-9_]+)"/g)].map((match) => match[1]);
   same("src/abTelemetry.ts: the events it sends", [...new Set(eventNames)].sort(), [
@@ -629,6 +683,13 @@ if (inline) {
   for (const name of eventNames) check(`README.md: lists the event "${name}"`, inReadme(name));
   for (const param of ["variant", "path", "preview", "cta", "pdf", "specimen_id", "section", "depth", "ref"]) {
     check(`README.md: lists the parameter "${param}"`, inReadme(param));
+  }
+  check(
+    "README.md: says that the footers disclose Google Analytics",
+    readme.includes("This site counts visits and clicks with Google Analytics."),
+  );
+  for (const bare of ["email", "github", "linkedin", "resume"]) {
+    check(`README.md: says that the bare name "${bare}" was used before 2026-12-26`, inReadme(bare));
   }
 }
 

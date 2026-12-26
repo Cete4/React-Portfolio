@@ -180,7 +180,7 @@ export function VariantB_AI() {
                     type="button"
                     className="vb-btn vb-btn-primary"
                     onClick={copyEmail}
-                    data-cta="email"
+                    data-cta="email_hero"
                   >
                     Copy Email
                   </button>
@@ -198,7 +198,7 @@ export function VariantB_AI() {
                     href={LINKS.github}
                     target="_blank"
                     rel="noreferrer"
-                    data-cta="github"
+                    data-cta="github_hero"
                   >
                     GitHub ↗
                   </a>
@@ -207,7 +207,7 @@ export function VariantB_AI() {
                     href={LINKS.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    data-cta="linkedin"
+                    data-cta="linkedin_hero"
                   >
                     LinkedIn ↗
                   </a>
@@ -482,7 +482,7 @@ export function VariantB_AI() {
               href={LINKS.github}
               target="_blank"
               rel="noreferrer"
-              data-cta="github"
+              data-cta="github_footer"
             >
               GitHub
             </a>
@@ -490,12 +490,24 @@ export function VariantB_AI() {
               href={LINKS.linkedin}
               target="_blank"
               rel="noreferrer"
-              data-cta="linkedin"
+              data-cta="linkedin_footer"
             >
               LinkedIn
             </a>
           </div>
         </div>
+        <p className="vb-container vb-footer-note">
+          This site counts visits and clicks with Google Analytics.{" "}
+          <a
+            href={LINKS.analyticsNotice}
+            target="_blank"
+            rel="noreferrer"
+            data-cta="footer_ga_notice"
+          >
+            How Google uses this data
+          </a>
+          .
+        </p>
       </footer>
 
       {active && (

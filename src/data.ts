@@ -98,6 +98,8 @@ export const LINKS = {
   compare: "/compare/",
   llmsTxt: "/llms.txt",
   aiJson: "/ai.json",
+  // Google's own page on what it does with data from sites that use its services (footer notice).
+  analyticsNotice: "https://policies.google.com/technologies/partner-sites",
 };
 
 export const HERO_FOCUS_ITEMS = [

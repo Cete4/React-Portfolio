@@ -1171,6 +1171,18 @@ function Footer() {
         .
       </p>
       <p className="footer-colophon mono">
+        This site counts visits and clicks with Google Analytics.{" "}
+        <a
+          href={LINKS.analyticsNotice}
+          target="_blank"
+          rel="noreferrer"
+          data-cta="footer_ga_notice"
+        >
+          How Google uses this data
+        </a>
+        .
+      </p>
+      <p className="footer-colophon mono">
         Archival plates: public-domain 19th-century botanical illustrations
         (O. W. Thomé, Flora von Deutschland, 1885; P.-J. Redouté for F. A.
         Michaux, North American Sylva). Wood grain: CC0 Walnut Veneer (Poly Haven).
