@@ -1,0 +1,41 @@
+name: CI
+
+# Checks only: type check, build and the two check scripts.
+# Nothing here deploys. AWS Amplify builds and publishes main by itself (amplify.yml).
+on:
+  pull_request:
+  push:
+    branches:
+      - "agent/**"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Type check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      # Node 20, the version amplify.yml builds the public site with.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npm run build
+
+      - name: Site checks (files, routes, links, wording)
+        run: node scripts/sync-and-verify.mjs
+
+      - name: Visitor tracking checks
+        run: node scripts/telemetry-check.mjs
