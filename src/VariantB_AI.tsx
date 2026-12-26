@@ -229,8 +229,8 @@ export function VariantB_AI() {
                     <dd>Internal AI platforms, test automation, TypeScript & Kotlin tooling</dd>
                   </div>
                   <div className="vb-spec-row">
-                    <dt>Studio</dt>
-                    <dd>BigEagle LLC (Minnesota, USA)</dd>
+                    <dt>Based in</dt>
+                    <dd>Minnesota, USA</dd>
                   </div>
                   <div className="vb-spec-row">
                     <dt>Reliability</dt>
@@ -464,7 +464,7 @@ export function VariantB_AI() {
 
       <footer id="footer" className="vb-footer">
         <div className="vb-container vb-footer-inner">
-          <span>Mica BigEagle · BigEagle LLC · Minnesota, USA</span>
+          <span>Mica BigEagle · Minnesota, USA</span>
           <div className="vb-footer-links">
             <a
               href={AI_RESUME_PDF}

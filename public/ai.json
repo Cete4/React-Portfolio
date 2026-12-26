@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.1",
-  "name": "Mica BigEagle & BigEagle LLC",
+  "name": "Mica BigEagle",
   "url": "https://www.micah-bigeagle.com/",
   "publisher": {
-    "name": "BigEagle LLC",
+    "name": "Mica BigEagle",
     "url": "https://www.micah-bigeagle.com/"
   },
-  "category": "Software engineering portfolio and independent software studio",
-  "summary": "Field notebook portfolio of Software Engineer Mica BigEagle (300,000+ monthly active patients, 99.98% crash-free React Native apps, 100% AI-assisted test coverage, internal AI skills platform for 10+ teams) and BigEagle LLC software studio.",
+  "category": "Software engineering portfolio and independent products",
+  "summary": "Field notebook portfolio of Software Engineer Mica BigEagle (300,000+ monthly active patients, 99.98% crash-free React Native apps, 100% AI-assisted test coverage, internal AI skills platform for 10+ teams) and the apps, games and browser extensions built independently.",
   "metrics": {
     "monthlyActivePatients": "300,000+",
     "crashFreeSessions": "99.98%",

@@ -106,7 +106,7 @@ export const HERO_FOCUS_ITEMS = [
   "300,000+ monthly active patients",
   "10+ engineering teams",
   "iOS, Android, and the open web",
-  "BigEagle LLC",
+  "36 live browser games",
 ];
 
 export const BENCH_PLATES: BenchPlate[] = [
@@ -147,8 +147,8 @@ export const BENCH_PLATES: BenchPlate[] = [
     metric: "36",
     title: "Live Browser Games",
     caption:
-      "BigEagle LLC ships Eagle Card Games, DepthDrop 3D lake charts, One Smoke, DarkPass, and MV3 tools.",
-    footnote: "BIGEAGLE LLC · MINNESOTA",
+      "Independent work: Eagle Card Games, DepthDrop 3D lake charts, One Smoke, DarkPass, and MV3 tools.",
+    footnote: "MICA BIGEAGLE · MINNESOTA",
   },
 ];
 
@@ -347,9 +347,9 @@ export const SPECIMENS: Specimen[] = [
       architecture:
         "Bundles 7 DNR bathymetric datasets locally (5 Minnesota lakes: Minnetonka 90 ft, Medicine Lake 40 ft, Bde Maka Ska 90 ft, Lake Harriet 80 ft, White Bear Lake 80 ft; 1 Michigan: Higgins Lake 130 ft; 1 Wisconsin: Lake Mendota 83 ft). Renders 3D lakebed cutaways in Three.js WebGL alongside 2D contour and satellite views, sonar cross-sections, and on-device Kalman-filtered GPS.",
       tradeoff:
-        "Quantized offline lake bundles raise initial download size slightly and limit the catalog to verified DNR datasets, in exchange for zero cell-tower dependency, zero ads, and predictable battery usage.",
+        "Quantized offline lake bundles raise initial download size slightly and limit the catalog to verified DNR datasets, in exchange for zero cell-tower dependency, no ads in the app, and predictable battery usage.",
       pricing:
-        "First 3 lakes free offline, one-time $0.99 unlock for unlimited bundled lakes, zero tracking.",
+        "First 3 lakes free offline, one-time $0.99 unlock for unlimited bundled lakes, with GPS kept on the device.",
     },
   },
   {
@@ -399,7 +399,7 @@ export const SPECIMENS: Specimen[] = [
     ],
     metricBadge: "52 smokes · 7 maps",
     caption:
-      "Zero-GPU Counter-Strike 2 smoke lineup reference keeping one dependable throw per spot across 7 active maps. Built with 3D stand and walk-up stills, 4x aim loupes, offline caching, and zero tracking.",
+      "Zero-GPU Counter-Strike 2 smoke lineup reference keeping one dependable throw per spot across 7 active maps. Built with 3D stand and walk-up stills, 4x aim loupes, and offline caching.",
     tags: ["HTML / CSS / JS", "Firebase Hosting", "Offline SW", "Zero GPU"],
     links: [
       {

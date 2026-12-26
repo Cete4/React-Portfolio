@@ -387,7 +387,7 @@ export function VariantC_Scale() {
         </main>
 
         <footer id="footer" className="vc-footer">
-          <span>Mica BigEagle · BigEagle LLC · {LINKS.email}</span>
+          <span>Mica BigEagle · {LINKS.email}</span>
           <div className="vc-footer-links">
             <a
               href={SCALE_RESUME_PDF}

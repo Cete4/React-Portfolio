@@ -1,11 +1,11 @@
-# Mica BigEagle & BigEagle LLC
+# Mica BigEagle
 
-> Software Engineer shipping React Native apps to 300,000+ monthly active patients at 99.98% crash-free sessions, and founder of BigEagle LLC in Minnesota.
+> Software Engineer shipping React Native apps to 300,000+ monthly active patients at 99.98% crash-free sessions, based in Minnesota.
 
 ## Profile & Entity
 - Engineer: Mica BigEagle (Software Engineer, Optum; Minnesota, open to remote roles)
 - Background: Night-shift manufacturing team lead (Climate by Design International, Aug 2016 to Aug 2018), commercial HVAC electrical wirer (Daikin Applied, Jan 2020 to Aug 2021), contractor via York Solutions (Aug 2021 to Oct 2022), full-time Software Engineer at Optum (Dec 2021 to present)
-- Studio / Publisher: BigEagle LLC (https://www.micah-bigeagle.com/)
+- Publisher: Mica BigEagle (https://www.micah-bigeagle.com/)
 - GitHub: https://github.com/Cete4
 - LinkedIn: https://www.linkedin.com/in/micah-bigeagle-ba5b3b1ba/
 - Resume: https://www.micah-bigeagle.com/Mica-BigEagle-Resume.pdf
@@ -21,7 +21,7 @@
 - Optum AI Skills Platform (internal, 2026): Cross-team AI skills registry adopted by 10+ teams with 100+ reusable skills
 - DepthDrop (https://depthdrop-app.web.app/): Offline 3D lake bathymetry across 7 MN/WI/MI DNR lakes with Three.js WebGL, sonar cross-section, Kalman GPS, and Wear OS tile; live 3D demo at https://depthdrop-app.web.app/app/?demo=1
 - Nexus (private architecture showcase): Personal OS built with Next.js 16, TypeScript, Auth.js v5, d3, and version-controlled Markdown workflows
-- One Smoke (https://onesmoke.io/): Zero-GPU CS2 smoke lineups covering 52 filmed essential throws across 7 active maps, 3D stand/walk-up stills, 4x aim loupes, offline SW, and zero tracking
+- One Smoke (https://onesmoke.io/): Zero-GPU CS2 smoke lineups covering 52 filmed essential throws across 7 active maps, 3D stand/walk-up stills, 4x aim loupes, and offline SW
 - Is This a Bed Bug? (https://is-this-a-bed-bug.web.app/): Client-resized Claude vision insect triage via AWS Lambda + DynamoDB hard spending cap ($45 total / 60 per day), zero photo retention
 - DarkPass (https://darkpassword.com/): Client-side Web Crypto password, passphrase, and PIN generator using the EFF large wordlist with zero dependencies (source: https://github.com/Cete4/darkpass)
 - Eagle Card Games (https://eaglecardgames.com/): 36 live browser card and puzzle games from one Expo + React Native codebase, solver-verified daily deals, accessibility modes, and Android build
