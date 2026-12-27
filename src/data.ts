@@ -855,7 +855,7 @@ export const SPECIMENS: Specimen[] = [
     year: "2026",
     status: "LIVE SITE",
     image: "/assets/previews/preview-trade-filings.webp",
-    imageAlt: "Company insiders page with counts of SEC Form 4 filings, shares sold and shares bought",
+    imageAlt: "Company insiders page with totals of SEC Form 4 filings, dollars sold and dollars bought",
     metricBadge: "House · Senate · SEC Form 4",
     caption:
       "Free site showing stock trades reported by members of Congress and company insiders, how many days passed before the public could see them, and how the stock moved. Each trade links to its government record.",
