@@ -846,6 +846,37 @@ export const SPECIMENS: Specimen[] = [
         "Held as an unpublished Chrome Web Store draft due to the current 2/2 publisher slot limit on the developer account; privacy documentation is already live.",
     },
   },
+  {
+    // The product's name stands only in `name` and its address in `href` (and in the picture), so a rename is made here.
+    id: "SPEC-19",
+    key: "trade-filings",
+    name: "WhoTraded",
+    category: "Mobile & Web",
+    year: "2026",
+    status: "LIVE SITE",
+    image: "/assets/previews/preview-trade-filings.webp",
+    imageAlt: "Company insiders page with counts of SEC Form 4 filings, shares sold and shares bought",
+    metricBadge: "House · Senate · SEC Form 4",
+    caption:
+      "Free site showing stock trades reported by members of Congress and company insiders, how many days passed before the public could see them, and how the stock moved. Each trade links to its government record.",
+    tags: ["Python", "Node.js", "Static HTML", "Firebase Hosting"],
+    links: [
+      {
+        label: "Open Live Site",
+        href: "https://whotraded.web.app/",
+        kind: "live",
+        external: true,
+      },
+    ],
+    fieldNotes: {
+      problem:
+        "Members of Congress and company insiders must report their stock trades, but the reports sit on separate government sites, one form at a time, with no view of how long the public waited.",
+      architecture:
+        "Python readers for House and Senate reports and a Node.js reader for SEC Form 4 filings write JSON data files. A plain Node.js build with no framework turns them into static HTML on Firebase Hosting, and a check script goes over the links, headlines and values.",
+      tradeoff:
+        "Reports filed on paper are linked, not guessed at. Senate coverage is partial, and insider filings start in October 2026. Stock moves are shown in percent, not dollars. The site reports what was filed and gives no investment advice.",
+    },
+  },
 ];
 
 export const APPARATUS: ApparatusTray[] = [
