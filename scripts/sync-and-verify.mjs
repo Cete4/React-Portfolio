@@ -38,6 +38,7 @@ const requiredBuildFiles = [
   "assets/previews/preview-eaglecardgames.webp",
   "assets/previews/preview-paydirt.webp",
   "assets/previews/preview-minedefense.webp",
+  "assets/previews/preview-trade-filings.webp",
 ];
 
 for (const rel of requiredBuildFiles) {
@@ -112,8 +113,8 @@ if (aiJson && Array.isArray(aiJson.liveProducts)) {
 }
 
 const specIds = [...dataTs.matchAll(/id:\s*"(SPEC-\d+)"/g)].map((m) => m[1]);
-if (specIds.length !== 18) {
-  fail(`Expected 18 SPEC IDs in src/data.ts, found ${specIds.length}`);
+if (specIds.length !== 19) {
+  fail(`Expected 19 SPEC IDs in src/data.ts, found ${specIds.length}`);
 }
 
 // Verify every /assets/... reference across portfolio source files exists in build/

@@ -42,7 +42,7 @@ Every event also carries `ref` when the visitor arrived with a per-application c
 | `preview` | `true`, `false` | The page was opened with `?preview=1` (the switcher between the three pages). |
 | `cta` | See "Button names". | Which button was used, and where on the page it sits. |
 | `pdf` | `/Mica-BigEagle-Resume.pdf`, `/Mica-BigEagle-Resume-AI.pdf`, `/Mica-BigEagle-Resume-Scale.pdf` | The file the link points to. |
-| `specimen_id` | `SPEC-01` to `SPEC-18` | The project, by its `id` in `src/data.ts`. |
+| `specimen_id` | `SPEC-01` to `SPEC-19` | The project, by its `id` in `src/data.ts`. |
 | `section` | See "Sections". | The `id` of the section in the page. |
 | `depth` | `25`, `50`, `75`, `100` | How far down the page the visitor got, in percent. |
 | `ref` | A code of letters, digits and dashes, 16 characters at most. | The per-application code from `?r=`. Missing when there is none. |

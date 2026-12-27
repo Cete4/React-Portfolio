@@ -656,7 +656,7 @@ function SpecimenCabinet({
         <span className="mono sec-num">SECTION 02</span>
         <h2>Herbarium Specimen Cabinet</h2>
         <p>
-          Eighteen cataloged builds spanning enterprise AI tooling, 3D bathymetry,
+          Nineteen cataloged builds spanning enterprise AI tooling, 3D bathymetry,
           native Kotlin services, browser card games, and zero-telemetry Chrome
           extensions. Select any plate to open its full field notes.
         </p>

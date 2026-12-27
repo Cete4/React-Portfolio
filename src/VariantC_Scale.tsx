@@ -269,7 +269,7 @@ export function VariantC_Scale() {
             </div>
           </section>
 
-          {/* Full 18-item Index */}
+          {/* Full 19-item Index */}
           <section id="catalog">
             <div className="vc-section-bar">
               <h2>02 / Complete Shipped Index ({filteredCatalog.length})</h2>
