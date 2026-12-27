@@ -34,9 +34,10 @@
 - MeetMica (Expo Router, private repo): Installable iOS/Android/web portfolio using AWS Lambda + SES and Firebase Analytics
 - HeyYouItsMe (https://github.com/Cete4/HeyYouItsMe): React Native + Kotlin Spring Boot + PostgreSQL push notification app
 - Novel Films (https://cete4.github.io/NovelFilms/): Multi-API book and movie matcher (source: https://github.com/Cete4/NovelFilms)
+- WhoTraded (https://whotraded.web.app/): Free site showing stock trades reported by members of Congress and company insiders, how many days passed before the public could see them, and how the stock moved; each trade links to its government record
 
 ## Core Pages & Documentation
-- [Portfolio Home](https://www.micah-bigeagle.com/): Field log, verified telemetry, 18-specimen herbarium cabinet, apparatus, and contact.
+- [Portfolio Home](https://www.micah-bigeagle.com/): Field log, verified telemetry, 19-specimen herbarium cabinet, apparatus, and contact.
 - [Back to Live](https://www.micah-bigeagle.com/back-to-live): Chrome extension homepage and support documentation.
 - [Engineering Guides](https://www.micah-bigeagle.com/guides/): Architecture notes on 99.98% crash-free React Native, offline bathymetric DEM/3D pipelines, and machine-first static web systems.
 - [Architecture Tradeoffs](https://www.micah-bigeagle.com/compare/): Matrix comparing static HTML vs SPA shells, Expo/React Native vs native Kotlin IMEs, and deterministic schemas vs unindexed apps.

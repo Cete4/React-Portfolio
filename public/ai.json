@@ -38,7 +38,8 @@
     { "id": "SPEC-13", "name": "Paydirt", "url": "https://eaglecardgames.com/paydirt/" },
     { "id": "SPEC-14", "name": "MineDefense", "url": "https://eaglecardgames.com/minedefense/" },
     { "id": "SPEC-15", "name": "Split View Tools", "url": "https://chromewebstore.google.com/detail/split-view-tools-open-lin/igdpmphfjpnmhgndeeeocbbnegdmbged" },
-    { "id": "SPEC-16", "name": "Back to Live", "url": "https://chromewebstore.google.com/detail/back-to-live-jump-to-live/nhiknjnnjffaifcnmmkjdfjnaaacjhem" }
+    { "id": "SPEC-16", "name": "Back to Live", "url": "https://chromewebstore.google.com/detail/back-to-live-jump-to-live/nhiknjnnjffaifcnmmkjdfjnaaacjhem" },
+    { "id": "SPEC-19", "name": "WhoTraded", "url": "https://whotraded.web.app/" }
   ],
   "endpoints": {
     "llmsTxt": "https://www.micah-bigeagle.com/llms.txt",
