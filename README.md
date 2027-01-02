@@ -7,6 +7,13 @@ Personal site. Vite + React + TypeScript, deployed by AWS Amplify from `main` (b
 - Content lives in `src/data.ts`; the resume PDF is `public/Mica-BigEagle-Resume.pdf` (generated from the Nexus dashboard, without phone number).
 - Pull requests and `agent/**` branches are checked by GitHub Actions (`.github/workflows/ci.yml`): type check, build, `scripts/sync-and-verify.mjs` and `scripts/telemetry-check.mjs`, and a look at the built site in Chromium (`scripts/look.mjs`). Nothing there deploys.
 
+## Addresses and search engines
+
+- `npm run build` ends with `scripts/static-pages.mjs`. It writes every `src/<name>.html` as `build/<name>/index.html`, and `/ai` and `/work` as copies of `index.html` with their own title and `noindex`. A crawler then reads the page itself, without JavaScript.
+- `amplify-rules.json` holds the full list for Amplify's "Rewrites and redirects" (app `d18u7bwyqlwb05`). Amplify does not read this file: paste it there by hand, **after** the build that contains the files is live. Until that is done, these addresses and every unknown address answer with the home page, as before. With the list in place an unknown address answers 404 with `public/404.html`.
+- A new page needs its two rules in `amplify-rules.json`, and pasting again. `scripts/sync-and-verify.mjs` fails when a rule is missing.
+- `public/sitemap.xml` lists the pages meant to be found in a search: home, guides, compare and Back to Live. The privacy and terms pages may be indexed but are not listed. `/ai`, `/work` and the two LifeNexus pages ask not to be indexed.
+
 ## Visitor tracking
 
 The site is part of a resume test with three pages: the control page at `/`, the AI page at `/ai` and the Scale page at `/work`. Each resume PDF links to its own page.

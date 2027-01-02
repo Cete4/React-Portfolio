@@ -25,6 +25,7 @@ const requiredBuildFiles = [
   "Micah-BigEagle-Resume.pdf",
   "guides/index.html",
   "compare/index.html",
+  "404.html",
   "assets/botanical/hero-desk-botanical.webp",
   "assets/botanical/specimen-fern-plate.webp",
   "assets/botanical/specimen-pothos-corner.webp",
@@ -64,6 +65,36 @@ for (const route of standaloneRoutes) {
   if (!mainTsx.includes(`"${route}"`)) {
     fail(`Missing standalone route in src/main.tsx: ${route}`);
   }
+}
+
+// 2b. Each standalone page is a real file with its own title and address, and amplify-rules.json serves it
+const rules = JSON.parse(readUtf8("amplify-rules.json"));
+const ruleFor = (source) => rules.find((rule) => rule.source === source);
+const readBuild = (rel) => (fs.existsSync(path.join(BUILD, rel)) ? readUtf8(`build/${rel}`) : "");
+const titles = new Set();
+for (const route of [...standaloneRoutes, "/ai", "/work"]) {
+  const file = `${route.slice(1)}/index.html`;
+  const html = readBuild(file);
+  const variantPage = route === "/ai" || route === "/work";
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1] ?? "";
+  if (!title || titles.has(title)) fail(`build/${file} is missing or has no title of its own`);
+  titles.add(title);
+  if (!/<meta name="description" content="[^"]+"/.test(html)) fail(`No description in build/${file}`);
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if (canonical !== (variantPage ? undefined : `https://www.micah-bigeagle.com${route}`)) fail(`Wrong canonical in build/${file}: ${canonical}`);
+  if (variantPage && !html.includes('<meta name="robots" content="noindex, follow" />')) fail(`No noindex in build/${file}`);
+  for (const source of [route, `${route}/`]) {
+    if (ruleFor(source)?.target !== `/${file}` || ruleFor(source)?.status !== "200") fail(`amplify-rules.json does not serve ${source}`);
+  }
+}
+const lastRule = rules.at(-1);
+if (lastRule.source !== "/<*>" || lastRule.target !== "/404.html" || lastRule.status !== "404") {
+  fail("amplify-rules.json must end with the 404 rule");
+}
+for (const [, loc] of readUtf8("public/sitemap.xml").matchAll(/<loc>https:\/\/www\.micah-bigeagle\.com([^<]*)<\/loc>/g)) {
+  const html = readBuild(path.posix.join(loc.slice(1), "index.html"));
+  if (!html.includes(`<link rel="canonical" href="https://www.micah-bigeagle.com${loc}"`)) fail(`sitemap.xml: ${loc} is not its own canonical address`);
+  if (/<meta name="robots" content="noindex/.test(html)) fail(`sitemap.xml: ${loc} asks not to be indexed`);
 }
 
 // Confirm Starfield.tsx is removed

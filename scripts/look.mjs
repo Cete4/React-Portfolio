@@ -341,16 +341,15 @@ async function notCountedPass(browser) {
       gtag: typeof window.gtag,
       layer: (window.dataLayer ?? []).length,
       state: "__AB_STATE__" in window,
-      scripts: [...document.scripts].map((el) => el.src).filter(Boolean),
+      scripts: document.scripts.length,
     }));
-    seen.disabled = await gaDisabled(page);
     seen.outside = [...outside];
     results.tracking[`not counted ${address}`] = seen;
     check(`${address}: the page itself is shown`, seen.heading !== "" && !seen.portfolio, seen);
     check(`${address}: no request leaves the site`, outside.length === 0, outside);
     check(
       `${address}: Google Analytics is not there and nothing is recorded`,
-      seen.gtag === "undefined" && seen.layer === 0 && !seen.state && seen.disabled === true,
+      seen.gtag === "undefined" && seen.layer === 0 && !seen.state && seen.scripts === 0,
       seen,
     );
     await page.close();
