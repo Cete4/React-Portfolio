@@ -20,7 +20,8 @@ import studioDarkPrivacy from "./studio-dark-privacy.html?raw";
 import lifeNexus from "./lifenexus.html?raw";
 import lifeNexusPrivacy from "./lifenexus-privacy.html?raw";
 
-// Standalone policy pages (Amplify rewrites .html files to the SPA, so they are served from here):
+// Standalone policy pages. scripts/static-pages.mjs also writes each one as a real HTML file; this copy is shown
+// while an address still falls back to index.html (amplify-rules.json):
 // /meetmica-privacy: the MeetMica App Store privacy policy.
 // /split-view-tools-privacy: the Split View Tools Chrome Web Store privacy policy.
 // /many-timers-privacy: the Many Timers (Wear OS) Google Play privacy policy.
@@ -58,7 +59,10 @@ if (page) {
     el.content = content;
   };
 
-  if (!document.querySelector('link[rel="canonical"]')) {
+  if (variant !== "control") {
+    // These two ask not to be indexed, so they name no other page as their canonical address.
+    document.querySelector('link[rel="canonical"]')?.remove();
+  } else if (!document.querySelector('link[rel="canonical"]')) {
     const canonical = document.createElement("link");
     canonical.rel = "canonical";
     canonical.href = "https://www.micah-bigeagle.com/";
