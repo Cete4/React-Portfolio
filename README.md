@@ -10,8 +10,8 @@ Personal site. Vite + React + TypeScript, deployed by AWS Amplify from `main` (b
 ## Addresses and search engines
 
 - `npm run build` ends with `scripts/static-pages.mjs`. It writes every `src/<name>.html` as `build/<name>/index.html`, and `/ai` and `/work` as copies of `index.html` with their own title and `noindex`. A crawler then reads the page itself, without JavaScript.
-- `amplify-rules.json` holds the full list for Amplify's "Rewrites and redirects" (app `d18u7bwyqlwb05`). Amplify does not read this file: paste it there by hand, **after** the build that contains the files is live. Until that is done, these addresses and every unknown address answer with the home page, as before. With the list in place an unknown address answers 404 with `public/404.html`.
-- A new page needs its two rules in `amplify-rules.json`, and pasting again. `scripts/sync-and-verify.mjs` fails when a rule is missing.
+- `amplify-rules.json` holds the full list for Amplify's "Rewrites and redirects" (app `d18u7bwyqlwb05`). Amplify does not read this file. It is applied with `aws amplify update-app --app-id d18u7bwyqlwb05 --region us-east-2 --custom-rules file://amplify-rules.json` (or pasted by hand in the console), **after** the build that contains the files is live. The list is in place since 2027-01-01. Amplify keeps answers in its CDN cache and only a new build clears it, so a change of the rules shows for every address only after the next build. An unknown address is sent on to `public/404.html` (a 302, then that page with 200 and `noindex`): Amplify has no rule that answers 404 and shows a page at once.
+- A new page needs its two rules in `amplify-rules.json`, and the list applied again. `scripts/sync-and-verify.mjs` fails when a rule is missing.
 - `public/sitemap.xml` lists the pages meant to be found in a search: home, guides, compare and Back to Live. The privacy and terms pages may be indexed but are not listed. `/ai`, `/work` and the two LifeNexus pages ask not to be indexed.
 
 ## Visitor tracking
